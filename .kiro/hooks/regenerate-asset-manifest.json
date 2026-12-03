@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Regenerate Asset Manifest",
+      "trigger": "PostFileSave",
+      "description": "Automatically regenerates ASSET_MANIFEST.json when any file in public/assets/ changes, keeping checksums and sizes in sync.",
+      "matcher": "public/assets/.*",
+      "action": {
+        "type": "command",
+        "command": "node scripts/asset-manifest.mjs 2>&1 | tail -10",
+        "timeout": 30
+      }
+    }
+  ]
+}

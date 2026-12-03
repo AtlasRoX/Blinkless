@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Lifting an iron ring holding two heavy old iron keys from a wooden desk: metallic clinks and a short jingle. Close, dry. No music.",
+  "duration_seconds": 1.2,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Seamless loop. Total darkness inside a vast stone church: a very low breathing sub-bass drone, faint distant rain on old leaded windows, an occasional far-off detuned organ tone, and almost-silent unsettling air. Sparse, cold and oppressive. No melody, no rhythm, no voices.",
+  "duration_seconds": 20,
+  "prompt_influence": 0.6,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v2"
+}

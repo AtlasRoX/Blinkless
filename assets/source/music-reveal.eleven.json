@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "A cold horror stinger: a sudden low swell of dissonant cellos and basses with a thin glassy high violin harmonic scraping above, cut off abruptly, with a long cathedral reverb tail. No percussion, no voices.",
+  "duration_seconds": 3,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

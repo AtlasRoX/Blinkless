@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Seamless loop. Early morning outside an old stone church in the English countryside: a few blackbirds and robins singing at dawn, a light cold wind, distant rooks, wet leaves. Calm and open. No music, no voices.",
+  "duration_seconds": 10,
+  "prompt_influence": 0.6,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v2"
+}

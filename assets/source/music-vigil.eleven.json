@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Seamless loop. A held, breathless vigil in a candlelit stone church before dawn: a very low sustained string drone, a faint wordless choir humming one unresolved note, an almost inaudible slow heartbeat pulse, and thin high glassy harmonics. Restrained, tense and sacred. No melody, no percussion hits.",
+  "duration_seconds": 22,
+  "prompt_influence": 0.6,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v2"
+}

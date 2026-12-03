@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Lamp oil poured from a small tin into a hanging brass oil lamp, a short glugging pour, then a candle flame touched to the wick and a small soft whoomp as the oil catches and settles into a gentle flutter. Close and intimate in a quiet stone room. No music, no voices.",
+  "duration_seconds": 3,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

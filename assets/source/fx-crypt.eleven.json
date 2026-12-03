@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Seamless loop. A low medieval stone crypt under a church at night: slow water drips into shallow puddles, a faint deep earth rumble, still cold air, tiny settling grit. Very quiet and close. No music, no voices.",
+  "duration_seconds": 12,
+  "prompt_influence": 0.6,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v2"
+}

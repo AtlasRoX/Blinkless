@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb",
+  "text": "Is it... yes. Edmund Ashcombe, the fourteenth of April, eighteen eighty-nine. They tell me a voice may be kept in wax, as a fly is kept in amber. If that is so, then I can keep the prayers. A watchman must sleep. A cylinder need not. Hale says the machine has no eyes. Hale is a quarryman... and I am going to prove him wrong. On Wednesday we sing Tenebrae. The candles will go out one by one, as they should, and the last light will be hidden behind the altar, as it should be. And then I shall turn a switch, and give them a light that never needs a hand to trim it. Constance wants to see the lights come on. I have said she may.",
+  "model_id": "eleven_multilingual_v2",
+  "voice_settings": {
+    "stability": 0.42,
+    "similarity_boost": 0.78,
+    "style": 0.35,
+    "use_speaker_boost": true
+  }
+}

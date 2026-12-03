@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "One single colossal impact inside a vast, empty stone cathedral at night, as if a great stone slab crashed down onto the flagstones: a deep, shattering boom felt in the chest, stone grinding and a brief rain of grit and pebbles, then an enormous ringing reverberation that decays slowly into near silence. Extremely powerful and sub-heavy. No music, no voices.",
+  "duration_seconds": 6,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

@@ -1,0 +1,410 @@
+{
+  "runtimeBytes": 38911551,
+  "runtime": [
+    {
+      "file": "public/assets/ambrose.glb",
+      "bytes": 236284,
+      "sha256": "67873e36b05bb188d03725058b2b2473432fa58a75851ce2a4a50a18f8771764"
+    },
+    {
+      "file": "public/assets/angel-game.glb",
+      "bytes": 5327336,
+      "sha256": "c1bfb19ae1e482d57ec51eb386080f6cd2a5965258e0e19117d56d2d613cd076"
+    },
+    {
+      "file": "public/assets/atlasrox-logo.webp",
+      "bytes": 9278,
+      "sha256": "d7bee129ecfdc5eb01275afb083b9b0ed44566e0d6419bc400268cc8f0603b7f"
+    },
+    {
+      "file": "public/assets/breath-calm.mp3",
+      "bytes": 193768,
+      "sha256": "deb0293bffcb9712380a008895fe14634a747bbd1dfe93a3c2a4ec12b23fe836"
+    },
+    {
+      "file": "public/assets/breath-strained.mp3",
+      "bytes": 193768,
+      "sha256": "e7a25f24e61b50092ee690dcc5a946d1bba2a157858222e223285e1eb82f4b1b"
+    },
+    {
+      "file": "public/assets/candle-snuff.mp3",
+      "bytes": 34525,
+      "sha256": "7cc2726eca63484db5574b378d9c9302e7b9a99170f5cbc6da2836654306a9c3"
+    },
+    {
+      "file": "public/assets/chapel-ambience.mp3",
+      "bytes": 529807,
+      "sha256": "6d319aa49bd81dedd10d8a13d3c5df61eba3f39f0a1139a9c128b0b0f1f4683b"
+    },
+    {
+      "file": "public/assets/cherub-mourning.glb",
+      "bytes": 1849464,
+      "sha256": "e69b7e5c60f8a8bb6058a25d5dee683e1455e0e4979fec20945ecc06d6735aca"
+    },
+    {
+      "file": "public/assets/cherub-silence.glb",
+      "bytes": 686564,
+      "sha256": "89e0da82f23b2c8357ba365e30ba4229a739fb903d52ab27f88492e13e643f6f"
+    },
+    {
+      "file": "public/assets/chronostrider-logo.webp",
+      "bytes": 18128,
+      "sha256": "28113e8d8cefd287f9af76facab0bf9c96ff0d1ae6e2345e98b1c755962efe94"
+    },
+    {
+      "file": "public/assets/flashlight-draw.mp3",
+      "bytes": 27629,
+      "sha256": "eeb7519a9a6d364afd7dafeba3136bd5cc66dcc7759e963338d4a475cb40e46e"
+    },
+    {
+      "file": "public/assets/floor-basecolor.webp",
+      "bytes": 592482,
+      "sha256": "ee5cf6d8561c49f608b913939be086c582bbad22181f2978dcf10c9516f27779"
+    },
+    {
+      "file": "public/assets/floor-normal.webp",
+      "bytes": 522654,
+      "sha256": "d5ae482562e3e3934b709c057f297737e6a5e8a7ece366bdc517cb398d46d1ae"
+    },
+    {
+      "file": "public/assets/floor-roughness.webp",
+      "bytes": 385190,
+      "sha256": "bfadaa27815199e7f6c538f4497828bdbb1c672873bc7cdc83d8530d390d2da6"
+    },
+    {
+      "file": "public/assets/fx-clock-chime.mp3",
+      "bytes": 81127,
+      "sha256": "09c8fe709605f1683b2642eb80190a8238d52002013e1c0b855b353058320b96"
+    },
+    {
+      "file": "public/assets/fx-clock-start.mp3",
+      "bytes": 40585,
+      "sha256": "80aea26835b7fed710463550ba744bfb65ed0cc194d6b17c5ea48868e99884a2"
+    },
+    {
+      "file": "public/assets/fx-clock-tick.mp3",
+      "bytes": 10492,
+      "sha256": "044fbd9af308facb497930f4cb898914ea92304ed4493a243da8eba40867c65e"
+    },
+    {
+      "file": "public/assets/fx-crowd.mp3",
+      "bytes": 193140,
+      "sha256": "7cbca470dea413d5001b88eb4404f2367b77e24f96e7d3294e2e043a48185d7a"
+    },
+    {
+      "file": "public/assets/fx-crypt.mp3",
+      "bytes": 193140,
+      "sha256": "4385ef24daf7264ea9d5430479df9b52e4bab1936bf47da043328ef45d31e84f"
+    },
+    {
+      "file": "public/assets/fx-dawn-birds.mp3",
+      "bytes": 160957,
+      "sha256": "633f1bf0f762325d03e99c748c5c0548cf24375bbf9fb93018410e77186c8c11"
+    },
+    {
+      "file": "public/assets/fx-gate-slam.mp3",
+      "bytes": 48944,
+      "sha256": "a9348a4a3be2b72d621f247d787b8783ae3c3473c4d311662c8a0ec94aa11098"
+    },
+    {
+      "file": "public/assets/fx-keys.mp3",
+      "bytes": 20105,
+      "sha256": "908b711e28407b5ce8af7712ef1600b05dbf337b978ff248802e535336a7c4a9"
+    },
+    {
+      "file": "public/assets/fx-lamp-gutter.mp3",
+      "bytes": 52287,
+      "sha256": "8a849f732de260ac304751534e373147f04a375fe2e7146ae30c64483a387cee"
+    },
+    {
+      "file": "public/assets/fx-lamp-light.mp3",
+      "bytes": 48944,
+      "sha256": "f75a0c4dddd676ca98c4dc95fe81bd76aa1a8f41d0e283bbc79f004b69e5c998"
+    },
+    {
+      "file": "public/assets/fx-oil-pickup.mp3",
+      "bytes": 24702,
+      "sha256": "9bcd7717875ab288e62adbf44c3869d064eeb820e0192df5ce5019988f4ffa9c"
+    },
+    {
+      "file": "public/assets/fx-page-turn.mp3",
+      "bytes": 20105,
+      "sha256": "9b0d181d0c816690bd386d64b0b560d754ed002e933d8478e5606789a0ea0012"
+    },
+    {
+      "file": "public/assets/fx-passing-bell.mp3",
+      "bytes": 97009,
+      "sha256": "59e214a84278ace5ce01f9c5c03930ffac4c1fe199ec5ecd161e658fa049107c"
+    },
+    {
+      "file": "public/assets/fx-pen.mp3",
+      "bytes": 48944,
+      "sha256": "ae3cfee795d52c91a06a53bcc0e4fd74647cb88f6d7ecd04fb42178d23660667"
+    },
+    {
+      "file": "public/assets/fx-phonograph-start.mp3",
+      "bytes": 40585,
+      "sha256": "94822d1964a9c90932b354fc0d08ddabc0c920a68c8f568ef25e51bee772c493"
+    },
+    {
+      "file": "public/assets/fx-power-on.mp3",
+      "bytes": 72767,
+      "sha256": "d3bd84f40e58b5b43847d8510885fc0160de895ce1b83e5a84ee9d63a592bf9e"
+    },
+    {
+      "file": "public/assets/fx-strepitus.mp3",
+      "bytes": 97009,
+      "sha256": "9280e31a6aded338c4b5566bd51cf3b2e49aae605fccfe01f25015d02c96880b"
+    },
+    {
+      "file": "public/assets/fx-thunder-near.mp3",
+      "bytes": 112892,
+      "sha256": "ccf533b621ce0ed7cb32525664f1837886089a043af747bb8f4a8912b3e0768c"
+    },
+    {
+      "file": "public/assets/fx-windlass.mp3",
+      "bytes": 56885,
+      "sha256": "7393ef8feccda2145a5ae209ac3f3aed0b23037fef75d8b9de1289c43e53f3c2"
+    },
+    {
+      "file": "public/assets/hands.glb",
+      "bytes": 2158088,
+      "sha256": "e45d88e695949b3e25a44cc6914277594cbdc986562da6fb9d9a8ebad17de875"
+    },
+    {
+      "file": "public/assets/iron-gate.mp3",
+      "bytes": 73395,
+      "sha256": "2050cb712d034fd42dd3db380d488e3ba043dbe62b5c84de136c673082c431d3"
+    },
+    {
+      "file": "public/assets/limestone-basecolor.webp",
+      "bytes": 1629966,
+      "sha256": "66e974b0b3e63bdba3f4256dac848d7508ca48d360cdc071f14350180cb0806f"
+    },
+    {
+      "file": "public/assets/limestone-normal.webp",
+      "bytes": 737980,
+      "sha256": "db035ba6ca757783da221f451e0db126b2c669fada9fd4f4b82e0590f7987685"
+    },
+    {
+      "file": "public/assets/limestone-roughness.webp",
+      "bytes": 993322,
+      "sha256": "a721903d27ccb6816b4833075e4eab17de84b74c5af0779066038ca3e945898d"
+    },
+    {
+      "file": "public/assets/music-compline.mp3",
+      "bytes": 353218,
+      "sha256": "c64039570b54c26b6129e403cba7e058afc0b572df2b5ad5ceb88030e9473671"
+    },
+    {
+      "file": "public/assets/music-dark.mp3",
+      "bytes": 321035,
+      "sha256": "2cb4767bda25c460af51b034e634d9ad50d938fd29554d887e7d6d2283f6d413"
+    },
+    {
+      "file": "public/assets/music-lauds.mp3",
+      "bytes": 224905,
+      "sha256": "b053199066cb8c15e492b6d6da84f37bc1e2893e11695a7c59bde8536b7db7d4"
+    },
+    {
+      "file": "public/assets/music-light.mp3",
+      "bytes": 193140,
+      "sha256": "ca88b1bd96d70cb7e4d4c3bc1ed323021cf484e6351c192976260e444e8e52a8"
+    },
+    {
+      "file": "public/assets/music-matins.mp3",
+      "bytes": 353218,
+      "sha256": "49e60af8ae3bc67f7efc74193e81fabd8d2d7d92683512b4b1f06e86f91cf898"
+    },
+    {
+      "file": "public/assets/music-reveal.mp3",
+      "bytes": 48944,
+      "sha256": "c3ea0b1dd1d7e64a1d8bef800a8bea85ab97e3befdf9e0e382aed22170329dde"
+    },
+    {
+      "file": "public/assets/music-tenebrae.mp3",
+      "bytes": 113311,
+      "sha256": "7b95eca10d251a5c23220659916f20977880daa09bf139e6be3e6eafa0ac149e"
+    },
+    {
+      "file": "public/assets/music-vigil.mp3",
+      "bytes": 353218,
+      "sha256": "952cf137450780eee7f8b5a902a2951500d07a613221e307d87f250df7797aaa"
+    },
+    {
+      "file": "public/assets/oilcan.glb",
+      "bytes": 13304,
+      "sha256": "b429c7bdca2f11e795da154cca92e6fdffdccc254a1ab35d7e013f5d74c52cb1"
+    },
+    {
+      "file": "public/assets/pew-game.glb",
+      "bytes": 3620908,
+      "sha256": "e5413f9a4393b2d9ebf8a3025606ecde13aa0343b3dc8f6e52cf564aa28fe485"
+    },
+    {
+      "file": "public/assets/prologue-angel.webp",
+      "bytes": 86796,
+      "sha256": "e139f845398209ddb7a03c30ba88873451fc2f9dcee009a138435b2e4e9be9a9"
+    },
+    {
+      "file": "public/assets/prologue-eye.webp",
+      "bytes": 35500,
+      "sha256": "caf1f74a183417f86dfc59906731faf33e7ff5f114a0d84b77f34337d9cde30d"
+    },
+    {
+      "file": "public/assets/prop-candle-lantern.glb",
+      "bytes": 1257092,
+      "sha256": "dd31d9f98a9d47edb65a87c9c7160efd04ed1aff19e0a83c09e95cd72c51ac84"
+    },
+    {
+      "file": "public/assets/prop-candleholders.glb",
+      "bytes": 1246412,
+      "sha256": "e927ad6a1aed76931770ff9d82da619b7e96ef72637d0fb44bd76799ac2249e9"
+    },
+    {
+      "file": "public/assets/prop-encyclopedias.glb",
+      "bytes": 1061488,
+      "sha256": "039e65212cdf8c7cdcfb24550631cfc1b251c54c1eb6b8ab9fecc94c2bae14b7"
+    },
+    {
+      "file": "public/assets/prop-gothic-cabinet.glb",
+      "bytes": 1620176,
+      "sha256": "0c38a3de90fa431d469ebc5288a6b250c734d78f2531f2d6113ba85322dd1e0d"
+    },
+    {
+      "file": "public/assets/prop-gothic-chair.glb",
+      "bytes": 822584,
+      "sha256": "6606c31b8998a10a11b9fe081c21b87d7f11da2f4c885e1415b89db3783853e5"
+    },
+    {
+      "file": "public/assets/prop-gothic-commode.glb",
+      "bytes": 1419380,
+      "sha256": "a12c1cb00848c7da130c4e16c215103635545030ba256f8748d5267e3f7e5da8"
+    },
+    {
+      "file": "public/assets/prop-grandfather-clock.glb",
+      "bytes": 2150720,
+      "sha256": "40b4bc7d7be96c92186243c9a07beb708c31f695a87efef4bc9be232fb085c70"
+    },
+    {
+      "file": "public/assets/prop-lantern.glb",
+      "bytes": 913320,
+      "sha256": "0514fad6c36969b0d793fdd7fc1f70fd42c2787016bf2c5fe856cbd44d6154b7"
+    },
+    {
+      "file": "public/assets/stone-scrape.mp3",
+      "bytes": 37033,
+      "sha256": "4130a79260f37385485ed51007da0d2380be228732b0d2d6714aa6c2f8e9cd89"
+    },
+    {
+      "file": "public/assets/stone-shift-a.mp3",
+      "bytes": 46437,
+      "sha256": "986990e04b72b3158422c809845a10bd5040a242cd77d168262aa729be98b872"
+    },
+    {
+      "file": "public/assets/stone-shift-b.mp3",
+      "bytes": 46437,
+      "sha256": "9747a49b9d7c0b61bfb2827d45d4fe75769803afb60c39cb0f671fb772356c15"
+    },
+    {
+      "file": "public/assets/title-blinkless.webp",
+      "bytes": 241898,
+      "sha256": "8f8c9d2429da991fcc67bb78cdb32c0ffced5b1756a76764e44e64e81d101ab9"
+    },
+    {
+      "file": "public/assets/veiled.glb",
+      "bytes": 977656,
+      "sha256": "214ff105a157c509e29514d500acf1adf2ab1ac7e23bc46cfb976832ea7028e8"
+    },
+    {
+      "file": "public/assets/vo-ashcombe-1.mp3",
+      "bytes": 534510,
+      "sha256": "60213020eaadf9337274379f584fbd88e043de8f09d82773c3a25d07003e82ad"
+    },
+    {
+      "file": "public/assets/wood-basecolor.webp",
+      "bytes": 1593186,
+      "sha256": "32951e0006bc8ba97fefbf6b53088ff185ad045e58a067a9853602f72f84a94b"
+    },
+    {
+      "file": "public/assets/wood-normal.webp",
+      "bytes": 842510,
+      "sha256": "b36074131af86e55f6eac30dae4ea07aaff04af9fc6d760f1c94e9cc10885a2a"
+    },
+    {
+      "file": "public/assets/wood-roughness.webp",
+      "bytes": 762968,
+      "sha256": "2197bed5ce2a885ba11ae0513956eebcbf4756cdfcacf7ad0798983210f31fa0"
+    }
+  ],
+  "productionJobs": [
+    {
+      "asset": "angel-mesh",
+      "endpoint": "meshy/v7/image-to-3d"
+    },
+    {
+      "asset": "angel-reference",
+      "endpoint": "fal-ai/nano-banana-2"
+    },
+    {
+      "asset": "breath-calm",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "breath-strained",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "candle-snuff",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "chapel-ambience",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "flashlight-draw",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "floor",
+      "endpoint": "fal-ai/patina/material"
+    },
+    {
+      "asset": "iron-gate",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "limestone",
+      "endpoint": "fal-ai/patina/material"
+    },
+    {
+      "asset": "pew-mesh",
+      "endpoint": "meshy/v7/image-to-3d"
+    },
+    {
+      "asset": "pew-reference",
+      "endpoint": "fal-ai/nano-banana-2"
+    },
+    {
+      "asset": "stone-scrape",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "stone-shift-a-v2",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "stone-shift-a",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "stone-shift-b",
+      "endpoint": "fal-ai/elevenlabs/sound-effects/v2"
+    },
+    {
+      "asset": "wood",
+      "endpoint": "fal-ai/patina/material"
+    }
+  ]
+}

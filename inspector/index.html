@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Blinkless · Inspector</title>
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="./inspector.css" />
+</head>
+<body>
+  <aside class="panel left">
+    <header>
+      <div class="brand"><span>◈</span> BLINKLESS</div>
+      <div class="sub">ASSET INSPECTOR · DEV</div>
+    </header>
+    <nav id="elements"></nav>
+    <footer class="keys"><kbd>↑</kbd><kbd>↓</kbd> element <kbd>F</kbd> reframe <kbd>I</kbd> isolate <span>double-click</span> isolate <span>drag</span> orbit <span>scroll</span> zoom</footer>
+  </aside>
+
+  <main class="viewport">
+    <canvas id="stage"></canvas>
+    <div id="art" hidden><img id="art-img" alt="" /></div>
+    <div class="savebar"><span id="dirty" class="muted">Saved</span><button id="copy" class="ghost">Copy JSON</button><button id="save" class="primary">Save <kbd>Ctrl S</kbd></button></div>
+    <div class="selection" id="selection" hidden>
+      <span id="sel-label"></span>
+      <button id="isolate" class="primary">Isolate <kbd>I</kbd></button>
+      <button id="show-all" class="ghost" hidden>Show all <kbd>Esc</kbd></button>
+    </div>
+    <div class="overlay">
+      <div class="eyebrow" id="group"></div>
+      <h1 id="title"></h1>
+    </div>
+  </main>
+
+  <aside class="panel right">
+    <section>
+      <h3>Tune <span class="hint">click a surface to pick</span></h3>
+      <div id="tune"></div>
+    </section>
+    <section class="stage-only">
+      <h3>Lighting</h3>
+      <div class="segmented" id="lighting"></div>
+    </section>
+    <section class="stage-only">
+      <h3>Element</h3>
+      <div id="controls"></div>
+    </section>
+    <section class="stage-only">
+      <h3>Display</h3>
+      <label class="toggle"><input type="checkbox" data-toggle="weathering" /> Weathering</label>
+      <label class="toggle"><input type="checkbox" data-toggle="wireframe" /> Wireframe</label>
+      <label class="toggle"><input type="checkbox" data-toggle="bounds" /> Bounding box</label>
+      <label class="toggle"><input type="checkbox" data-toggle="turntable" /> Turntable</label>
+      <button id="reframe" class="ghost">Reframe camera</button>
+    </section>
+    <section>
+      <h3>Stats</h3>
+      <dl id="stats"></dl>
+    </section>
+    <section>
+      <h3>Notes</h3>
+      <p id="notes"></p>
+    </section>
+    <section>
+      <h3>Source</h3>
+      <ul id="source"></ul>
+    </section>
+  </aside>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

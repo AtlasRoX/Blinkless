@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "One deep, slow strike of an old church clock bell inside a stone chapel: a heavy bronze bong with a long shimmering decay and cathedral reverb. A single strike only. No music, no voices.",
+  "duration_seconds": 5,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

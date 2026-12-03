@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Session Orientation",
+      "trigger": "SessionStart",
+      "description": "At session start, gives the agent a brief orientation to the Blinkless project so it can start working immediately without reading every file.",
+      "action": {
+        "type": "agent",
+        "prompt": "This is Blinkless — a first-person browser horror game built with Three.js and TypeScript. The player is watched by stone angels that freeze when observed and move when not. Key facts:\n\n- Core rule: `isObserved()` in src/visibility.ts. Conservative — uncertainty = frozen, never free.\n- Horror pacing: `HorrorDirector` in src/horror.ts. Blackout at 10s, candles out from altar→entrance.\n- Angel AI: `Angel.update()` in src/angels.ts. BFS pathfinding, 4 morph poses, capture at 1.1m.\n- Tests: `npm test` runs all 6 test files via Node.js built-in test runner.\n- Build: `npm run build` → `npm run check:release` → deploy to Vercel.\n- No React, no game server, no runtime LLM. Single production dependency: `three`.\n- Never break the single-solid occlusion rule in `fullyHidden()` or the conservative fallback in `canReveal()`.\n\nSpecs: .kiro/specs/ (encounter-arc, visibility-system, second-angel-escalation)\nSteering: .kiro/steering/ (project-overview, coding-standards, visibility-rules, asset-pipeline)"
+      }
+    }
+  ]
+}

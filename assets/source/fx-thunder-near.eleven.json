@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "A close lightning strike heard from inside a large stone church: a sharp tearing crack of thunder directly overhead, then a deep, heavy rolling rumble that slowly travels away, with rain on the roof. Powerful low end. No music, no voices.",
+  "duration_seconds": 7,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "First light through a rose window after a night of terror: a distant wordless choir and a soft pipe organ begin in a hush and slowly bloom into a radiant, luminous major chord, warm and sacred, with a long cathedral reverb, ending peaceful and still. No percussion.",
+  "duration_seconds": 14,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

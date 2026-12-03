@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "An old steel-nibbed pen writing a short line and a signature on thick old paper: crisp scratching strokes with small pauses, then the pen set down on a wooden rail. Close and quiet. No music, no voices.",
+  "duration_seconds": 3,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

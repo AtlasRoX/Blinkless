@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Seamless loop. A distant wordless choir softly sings a slow, mournful plainchant in a minor church mode, heard faintly through the thick stone walls of an old chapel at night, over a low pipe organ drone, in long cathedral reverb. Haunting, sacred and uneasy. Very quiet and sparse. No drums, no lyrics, no modern sounds.",
+  "duration_seconds": 22,
+  "prompt_influence": 0.6,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v2"
+}

@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Seamless loop. Tense, sparse dark ambient for a horror game: a slow low cello drone, a faint steady clock-like pulse, distant stone creaks and cold air in a large church at night. Anxious, restrained, almost silent. No melody, no drums, no voices.",
+  "duration_seconds": 22,
+  "prompt_influence": 0.6,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v2"
+}

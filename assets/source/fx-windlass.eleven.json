@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Seamless loop. An old iron windlass winch cranked slowly by hand in a stone church: a ratchet pawl clicking over a cast-iron gear wheel, heavy chain links running over a pulley, iron creaking under load. Close, dry, steady rhythm. No music, no voices.",
+  "duration_seconds": 3.5,
+  "prompt_influence": 0.6,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v2"
+}

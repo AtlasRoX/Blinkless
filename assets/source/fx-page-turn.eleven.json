@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "A heavy old vellum page of a large antique book turning slowly: a dry, crisp rustle and a soft settling. Close, in a quiet room. No music.",
+  "duration_seconds": 1.2,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

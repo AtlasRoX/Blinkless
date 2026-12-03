@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Release Check After Build",
+      "trigger": "PostFileCreate",
+      "description": "Runs the credential scan and asset manifest verification after every production build. Blocks deployment if any check fails.",
+      "matcher": "dist/.*",
+      "action": {
+        "type": "command",
+        "command": "node scripts/check-release.mjs 2>&1 | head -40",
+        "timeout": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "One single slow toll of a large old bronze church bell rung by hand from a rope in a stone tower at night: a deep heavy strike with a rich hum and a long shimmering decay. A single toll only. No music, no voices.",
+  "duration_seconds": 6,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "A heavy wrought-iron church gate swinging shut on rusted hinges and slamming hard against its iron frame: a short metallic squeal first, then a violent ringing clang, a heavy latch dropping into place, and a long metallic shudder fading out. Outdoors at night in light rain, close and physical. No music, no voices.",
+  "duration_seconds": 3,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

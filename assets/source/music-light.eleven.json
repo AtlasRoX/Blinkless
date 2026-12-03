@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "A slow warm swell of a distant wordless choir and a soft pipe organ in a vast dark cathedral, like light returning: it begins almost silent, blooms into a sustained radiant major chord with one faint unresolved note inside it, then gently fades away with a long cathedral reverb. Beautiful and slightly uncanny. No percussion.",
+  "duration_seconds": 12,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

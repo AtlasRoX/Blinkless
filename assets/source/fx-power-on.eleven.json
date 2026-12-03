@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "A heavy Victorian knife switch thrown in a stone room: a hard mechanical clunk, a relay snapping shut, an old dynamo whining up to speed, then the low electric hum and faint buzzing of old filament lamps flickering on. Close, physical. No music, no voices.",
+  "duration_seconds": 4.5,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

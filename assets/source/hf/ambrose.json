@@ -1,0 +1,31 @@
+{
+  "prompt": "Photorealistic full-body photograph of an elderly man kneeling upright in prayer, front three-quarter view from his right. He wears a long heavy black wool hooded cloak with the hood up, his face completely lost in deep shadow inside the hood. His forearms are raised in front of him at chest height as if resting on a rail, and his black leather gloved hands are clasped around a folded white letter. The cloak falls in heavy realistic folds and pools on the floor around his knees and feet. Plain light grey studio background, soft even diffuse lighting, entire figure in frame, sharp fabric detail, 3D scan reference, no other objects, no text.",
+  "size": [
+    832,
+    1024
+  ],
+  "space": "tencent/Hunyuan3D-2",
+  "stats": {
+    "model": {
+      "shapegen": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+      "texgen": "tencent/Hunyuan3D-2"
+    },
+    "params": {
+      "caption": "",
+      "steps": 50,
+      "guidance_scale": 5.5,
+      "seed": 1889,
+      "octree_resolution": 384,
+      "check_box_rembg": true,
+      "num_chunks": 8000
+    },
+    "number_of_faces": 1579868,
+    "number_of_vertices": 439604,
+    "time": {
+      "remove background": 0.8797390460968018,
+      "shape generation": 10.096261978149414,
+      "export to trimesh": 0.2945826053619385,
+      "total": 11.272107362747192
+    }
+  }
+}

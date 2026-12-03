@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Seamless loop. Distant villagers walking slowly up a gravel path to a hilltop church before dawn: many footsteps on gravel, low murmured voices that never form words, lantern handles creaking, a light cold wind. Hushed and reverent. No music.",
+  "duration_seconds": 12,
+  "prompt_influence": 0.6,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v2"
+}

@@ -1,0 +1,353 @@
+@import url('/fonts/fonts.css');
+:root{font-family:Manrope,Arial,sans-serif;color:#dedbd1;background:#090d0e;font-synthesis:none;font-weight:400}*{box-sizing:border-box}body{margin:0;overflow:hidden}button,a,input{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:1px solid #d5c5a4;outline-offset:7px}button:disabled{cursor:wait;opacity:.45}#world{position:fixed;inset:0;width:100%;height:100%;display:block}#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 32%,#02050765 100%)}.screen{position:fixed;inset:0;z-index:5}.hidden{display:none!important}#menu{background:linear-gradient(90deg,#060b0ee0 0%,#070c0e90 29%,transparent 68%),linear-gradient(0deg,#070b0ddb,transparent 24%,transparent 80%,#070b0d8c);transition:opacity .8s}header,footer{position:absolute;left:4.3%;right:4.3%;display:flex;align-items:center;justify-content:space-between}header{top:37px}.sound-toggle{display:flex;align-items:center;gap:11px;padding:8px 15px 8px 11px;border:1px solid #e4ddcf24;border-radius:999px;background:#090d0e8c;color:#b9bab2;font-size:9px;letter-spacing:.3em;font-weight:600;transition:border-color .4s,color .4s,background .4s}.sound-toggle:hover{border-color:#c9a66b80;color:var(--bone);background:#090d0ecc}.sound-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.sound-toggle .cross{display:none}.sound-toggle.muted{color:var(--ash-dim)}.sound-toggle.muted .waves{display:none}.sound-toggle.muted .cross{display:inline}.edition{font-size:9px;letter-spacing:2px;color:#a8aca6;display:flex;align-items:center;gap:13px}.edition i{width:4px;height:4px;border-radius:50%;background:#a18e68}.menu-body{position:absolute;left:8.1%;top:50%;transform:translateY(-45%)}.eyebrow{font-size:9px;letter-spacing:2.5px;color:#b3ad9d;font-weight:600}.menu-body .eyebrow{display:flex;align-items:center;gap:11px}.eyebrow>span:first-child:empty{width:24px;height:1px;background:#a79b7d}h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(65px,7.25vw,120px);font-weight:400;letter-spacing:-3px;line-height:.88;margin:32px 0 24px;text-shadow:0 2px 40px #0006}h1 em{font-weight:400;color:#cbbfaa}p.intro{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;line-height:1.55;color:#b6b8b0;margin:0 0 32px}.actions{display:flex;gap:25px;align-items:center}.primary{min-width:228px;min-height:53px;padding:0 20px;border:1px solid #b8ac91;background:#c6b89c;color:#181e1e;font-size:10px;font-weight:700;letter-spacing:1.7px;display:flex;gap:30px;align-items:center;justify-content:space-between;transition:background .25s,transform .25s}.primary:hover{background:#e0d3b9;transform:translateY(-1px)}.primary .arrow{font-size:22px;font-weight:400}.text-button{border:0;background:transparent;color:#b9bcaf;font-size:9px;letter-spacing:1.6px;padding:14px 0}.text-button span{margin-left:15px;color:#d4c29c}.text-button:hover{color:#f3eddf}#loading{height:1px;width:228px;background:#ffffff12;margin-top:9px;overflow:hidden}#loading-bar{display:block;height:100%;width:4%;background:#c0ac83;transition:width .4s}.audio-note{font-size:9px;letter-spacing:.2px;color:#92968e;margin-top:19px}.audio-note span{font-size:16px;margin-right:5px;color:#b4af9d}footer{bottom:28px;border-top:1px solid #d3d9c321;padding-top:19px;font-size:8px;letter-spacing:1.6px;color:#727e7c}footer b{font-weight:500;color:#afb5aa}.credit{display:flex;align-items:center;gap:10px}.credit img{display:block;height:24px;width:auto}footer>div{display:flex;align-items:center;gap:17px}.quiet{padding:0;border:0;background:transparent;color:#a0a89f;font-size:8px;letter-spacing:1.3px}.separator{color:#4e5856}.footer-end{display:flex;align-items:center;gap:15px}.small-eye{color:#a69c83;font-size:16px}.modal{position:fixed;inset:0;z-index:30;background:#05090ddb;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:25px}.modal-card{width:430px;text-align:center}.modal-card h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:57px;line-height:1.1;font-weight:400;letter-spacing:-1px;margin:22px 0}.modal-card p{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;line-height:1.55;color:#b2b6ae}.modal-card .primary{width:100%;margin-top:28px}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 28px;margin:30px 0;text-align:left}.control-grid>div{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#a5ada8}kbd{font-family:Manrope,Arial,sans-serif;font-size:9px;letter-spacing:1px;border:1px solid #c8d3ca38;padding:5px 8px;min-width:26px;text-align:center;color:#c8cbbf;background:#14202144}.modal-card p.subtle{font-size:17px;color:#838f88}.pause-options{display:flex;flex-direction:column;margin:20px 0;gap:5px}.pause-options label{display:flex;align-items:center;justify-content:space-between;color:#abb2a6;font-size:11px;padding:10px 0}.pause-options input{accent-color:#bfad8a}.pause-options .text-button{padding:10px}#hud{position:fixed;inset:0;z-index:8;pointer-events:none}.hud-top{position:absolute;top:36px;left:42px;right:42px;display:flex;justify-content:space-between}#objective{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;color:#d3d4c9;margin-top:10px;text-shadow:0 2px 10px #000}.chapter-mark{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;color:#aaa99a;display:flex;gap:15px;align-items:center}.chapter-mark span{font-family:Manrope,sans-serif;font-size:8px;letter-spacing:2px}#reticle{position:absolute;left:50%;top:50%;width:3px;height:3px;background:#ddd8c5a0;border-radius:50%;box-shadow:0 0 3px #000}#reticle.interactive{width:14px;height:14px;transform:translate(-6px,-6px);background:transparent;border:1px solid #e6d9b9}#interaction{position:absolute;left:50%;top:57%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:1.3px;color:#dfd9c7;text-shadow:0 2px 5px #000;white-space:nowrap}#interact-progress{position:absolute;bottom:-8px;left:0;height:1px;background:#ceba90;width:0}#subtitle{position:absolute;left:20%;right:20%;bottom:20%;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-style:italic;line-height:1.4;color:#e0daca;text-shadow:0 2px 12px #000;opacity:0;transition:opacity 1s}.hud-bottom{position:absolute;bottom:32px;left:42px;right:42px;display:flex;justify-content:space-between;align-items:center}#eye-status{display:flex;gap:12px;align-items:center}#eye-status svg{width:29px;fill:none;stroke:#b2b9ad;stroke-width:1.2}#eye-status>div{width:100px}#eye-label{font-size:7px;letter-spacing:1.9px;color:#b5b7aa}.meter{margin-top:7px;height:2px;background:#ffffff18}.meter i{display:block;height:100%;background:#c0c5b4;width:100%}.hud-hint{font-size:8px;letter-spacing:1.3px;color:#a2ab9f}.hud-hint span{color:#65756c;margin-left:5px}#blink{position:fixed;inset:0;z-index:20;pointer-events:none}#blink>div{position:absolute;left:0;right:0;height:52%;background:#000;transition:transform .085s ease-in}#blink>div:first-child{top:0;transform:translateY(-102%);border-radius:0 0 45% 45%}#blink>div:last-child{bottom:0;transform:translateY(102%);border-radius:45% 45% 0 0}#blink.closed>div{transform:translateY(0);border-radius:0}#damage{position:fixed;inset:0;pointer-events:none;z-index:21;background:radial-gradient(ellipse,transparent,#481714);opacity:0;transition:opacity .15s}#notice{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:1px;color:#e1d6bb;padding:12px 20px;background:#101a1deb;opacity:0;pointer-events:none;transition:opacity .3s}#stats{font-size:10px;letter-spacing:2px;color:#acb3a5;line-height:2}#mobile-warning{position:fixed;bottom:90px;left:20px;right:20px;background:#0a131bea;padding:18px;z-index:60;text-align:center;font-size:12px;line-height:1.6}body.clean #hud{visibility:hidden}@media(max-width:800px){header{left:6%;right:6%;top:24px}.sound-toggle{font-size:7px;gap:8px}.edition{display:none}.menu-body{left:7%;right:5%}h1{font-size:85px}.actions{gap:20px}.primary{min-width:190px}footer{left:6%;right:6%;font-size:7px}.footer-end{display:none}.hud-top{left:22px;right:22px}.hud-bottom{left:22px;right:22px}.hud-hint{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#light-prompt{position:absolute;left:50%;bottom:29%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;color:#d5dfd8;font-size:9px;letter-spacing:2.5px;text-shadow:0 2px 12px #000}#light-prompt kbd{padding:9px 12px;border-color:#d1d8c87a;background:#0b151dcc;font-size:12px}
+
+/* ---- Menu typography: engineered for dread ---- */
+:root{--bone:#e4ddcf;--ash:#8d8f88;--ash-dim:#5d625e;--candle:#c9a66b;--blood:#9a2b24}
+#menu{background:radial-gradient(ellipse 70% 90% at 0% 50%,#03060ae6 0%,#05090cb0 38%,transparent 70%),linear-gradient(0deg,#05090be0,transparent 26%,transparent 82%,#05090b99)}
+.menu-body{left:7.2%;top:50%;transform:translateY(-47%);max-width:min(620px,44vw)}
+
+/* Eyebrow: a ticking clock that never stops. */
+.menu-eyebrow{font-size:9.5px;letter-spacing:.34em;color:var(--ash);font-weight:600;display:flex;align-items:center;gap:12px}
+.menu-eyebrow>span:first-child{width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--blood))}
+.menu-eyebrow .dot{width:3px;height:3px;border-radius:50%;background:var(--ash-dim)}
+#vigil-clock{font-variant-numeric:tabular-nums;color:var(--bone);letter-spacing:.24em}
+
+/* Title: the carved stone art. It shifts slightly when you are not watching it. */
+h1.title{margin:26px 0 30px -1.6%;line-height:0;letter-spacing:0;text-shadow:none}
+h1.title img{display:block;width:clamp(360px,34vw,600px);height:auto;filter:drop-shadow(0 18px 40px #000c) drop-shadow(0 0 1px #0008);transform-origin:12% 80%;transition:none}
+
+
+
+p.intro{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(19px,1.55vw,24px);line-height:1.5;margin:0 0 38px;white-space:nowrap}
+p.intro span{display:block}
+p.intro .line-b{color:#73776f;letter-spacing:.005em;transform:translateY(1px)}
+p.intro .line-b em{font-style:normal;font-weight:500;color:var(--bone);letter-spacing:.02em}
+
+/* Primary action: an engraved plaque, not a flat button. */
+.primary{min-width:248px;min-height:56px;padding:0 22px 0 24px;border:1px solid #d8cfbc55;background:linear-gradient(180deg,#141a1bcc,#0a0f10e6);color:var(--bone);font-size:10px;font-weight:600;letter-spacing:.32em;box-shadow:inset 0 1px 0 #ffffff0d,inset 0 -12px 24px #0006,0 10px 30px #0008;position:relative;transition:border-color .5s,color .5s,background .5s,transform .25s}
+.primary::after{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--blood);transition:width .9s cubic-bezier(.2,.7,0,1)}
+.primary:hover{background:linear-gradient(180deg,#1a2021e0,#0c1112f0);border-color:#e4ddcf99;color:#fff8ea;transform:none}
+.primary:hover::after{width:100%}
+.primary .arrow{font-size:18px;color:var(--candle);transition:transform .4s}
+.primary:hover .arrow{transform:translate(2px,-2px)}
+.primary:disabled{opacity:.55}
+.text-button{color:var(--ash);letter-spacing:.3em;font-weight:600}
+.text-button span{color:var(--blood)}
+.text-button:hover{color:var(--bone)}
+
+/* Header and footer: quieter, so the title owns the screen. */
+
+.edition{color:var(--ash-dim);letter-spacing:.3em}
+.edition i{background:var(--blood)}
+footer{color:var(--ash-dim);letter-spacing:.24em}
+.footer-end{color:var(--ash)}
+.small-eye{width:7px;height:7px;border-radius:50%;background:var(--blood);box-shadow:0 0 10px #9a2b2480;animation:heartbeat 1.35s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(.8);opacity:.55}12%{transform:scale(1.15);opacity:1}24%{transform:scale(.9);opacity:.7}36%{transform:scale(1.05);opacity:.95}60%{transform:scale(.8);opacity:.55}}
+
+@media(max-width:800px){.menu-body{left:7%;right:6%;max-width:none}h1.title img{width:min(86vw,460px)}p.intro{font-size:18px;white-space:normal}.menu-eyebrow{font-size:8px;letter-spacing:.22em;gap:8px;flex-wrap:wrap}.actions{flex-direction:column;align-items:flex-start;gap:6px}.enter{width:100%}}
+@media(prefers-reduced-motion:reduce){.small-eye{animation:none}}
+
+/* Tagline: one line, said from behind you. */
+p.intro .line-b{color:#7d8079}
+
+/* ---- Enter: a slab carved from the same stone as the title ---- */
+.actions{gap:30px;align-items:center}
+.enter{--mx:30%;--my:50%;position:relative;isolation:isolate;display:flex;align-items:center;gap:22px;width:400px;min-height:72px;padding:0 24px 0 32px;border:0;color:#9a9890;
+  font-family:'Cormorant Garamond',Georgia,serif;font-size:17.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+  background:linear-gradient(180deg,#0d1112 0%,#090c0d 100%);border-radius:2px;
+  transition:letter-spacing 1.1s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),color .6s}
+/* Loading progress: a thin gold line on the lower edge that fades once the chapel is ready. */
+.enter #loading{position:absolute;left:0;right:0;bottom:0;z-index:-1;width:auto;height:2px;margin:0;background:#ffffff0a;overflow:hidden;transition:opacity .8s}
+.enter #loading-bar{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a66b33,#c9a66b);transition:width 1.6s cubic-bezier(.65,0,.35,1)}
+.enter:not(:disabled) #loading{opacity:0}
+/* A gold hairline edge with a faint candle glow from below. */
+.enter::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;transition:box-shadow .6s;
+  box-shadow:inset 0 0 0 1px #c9a66b38,inset 0 1px 0 #ffffff0d,inset 0 -30px 40px -24px #c9a66b1a}
+.enter:not(:disabled):hover::before{box-shadow:inset 0 0 0 1px #c9a66b80,inset 0 1px 0 #ffffff14,inset 0 -30px 40px -24px #c9a66b2e}
+.enter-light{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(150px 110px at var(--mx) var(--my),#ffd9a04d,#c9a66b14 45%,transparent 75%);mix-blend-mode:soft-light;opacity:0;transition:opacity .9s}
+.enter-stone{display:none}
+/* Letters: cut from the same stone, filled with its texture. */
+#begin-label{position:relative;z-index:2;white-space:nowrap;overflow:hidden;transition:filter .6s}
+.enter:not(:disabled) #begin-label{color:#ebe2cf;text-shadow:0 1px 0 #000,0 2px 2px #000c,0 -1px 0 #ffffff14,0 0 18px #c9a66b26}
+.enter:disabled #begin-label{color:#77796f;text-shadow:0 1px 0 #000;font-size:15px;letter-spacing:.2em}
+/* The eye: carved shut. Opens when you come near, and sometimes on its own. */
+.enter-eye{position:relative;z-index:2;width:58px;flex:none;margin-left:auto;overflow:visible;transition:filter .8s}
+.enter-eye .look{transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+/* The pupil tightens to a pinpoint once the eye has found you. */
+.enter-eye .pupil{transform-box:fill-box;transform-origin:center;transition:transform 1.4s cubic-bezier(.2,.9,.3,1) .15s}
+.enter:not(:disabled):is(:hover,:focus-visible,.peek) .enter-eye .pupil{transform:scale(.62)}
+.enter-eye .open{transform-origin:30px 15px;transform:scaleY(.05);opacity:0;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+.enter-eye .shut{filter:drop-shadow(0 1px 0 #000);transition:opacity .25s .05s}
+.enter:not(:disabled):is(:hover,:focus-visible){letter-spacing:.33em;color:#e4ddcf;transform:translateY(-1px)}
+.enter:not(:disabled):is(:hover,:focus-visible) .enter-light{opacity:1}
+.enter:not(:disabled):is(:hover,:focus-visible) #begin-label{filter:brightness(1.18)}
+.enter:not(:disabled):is(:hover,:focus-visible,.peek) .open{transform:scaleY(1);opacity:1}
+.enter:not(:disabled):is(:hover,:focus-visible,.peek) .shut{opacity:0;transition-delay:0s}
+.enter:not(:disabled):is(:hover,:focus-visible,.peek) .enter-eye{filter:drop-shadow(0 0 7px #9a2b24aa)}
+.enter:not(:disabled):active{transform:translateY(1px) scale(.99);transition-duration:.08s}
+.enter:not(:disabled):active .open{transform:scaleY(.05);transition:transform .07s}
+.enter:not(:disabled):active .shut{opacity:1}
+.enter:focus-visible{outline:none}
+.enter:focus-visible::before{box-shadow:inset 0 0 0 1px #c9a66b88}
+.enter:disabled{cursor:progress;opacity:1}
+.enter:disabled .enter-eye{opacity:.45}
+/* Blood line under the slab, drawn on hover. */
+.enter-wrap{position:relative;display:inline-block}
+.enter-wrap::after{content:'';position:absolute;left:8px;right:8px;bottom:-7px;height:1px;background:linear-gradient(90deg,transparent,#9a2b24 25%,#9a2b24 75%,transparent);transform:scaleX(0);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.enter-wrap:has(.enter:not(:disabled):hover)::after{transform:scaleX(1)}
+.enter-wrap{filter:drop-shadow(0 18px 26px #000d) drop-shadow(0 2px 2px #000a)}
+.text-button{position:relative;padding:14px 0}
+.text-button::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.text-button:hover::after{transform:scaleX(1)}
+
+/* ---- Title: candlelight behind the stone, tilts toward you ---- */
+h1.title{position:relative;transform-style:preserve-3d;will-change:transform}
+h1.title::before{content:'';position:absolute;inset:-12% -8% -18% -14%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 60% at 30% 70%,#c9a66b38,transparent 70%);opacity:var(--flicker,.6);mix-blend-mode:screen}
+
+/* ---- Entrance: things surface out of the dark, one by one ---- */
+@keyframes surface{from{opacity:0;filter:blur(10px) brightness(.2)}60%{opacity:1}to{opacity:1;filter:blur(0) brightness(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#menu:not(.hidden) header,#menu:not(.hidden) footer{animation:fade 2.4s 1.6s cubic-bezier(.16,1,.3,1) both}
+#menu:not(.hidden) .menu-eyebrow{animation:rise 1.6s .3s cubic-bezier(.16,1,.3,1) both}
+#menu:not(.hidden) h1.title{animation:surface 3.2s .5s cubic-bezier(.16,1,.3,1) both}
+#menu:not(.hidden) p.intro{animation:rise 1.8s 1.5s cubic-bezier(.16,1,.3,1) both}
+#menu:not(.hidden) .actions{animation:rise 1.8s 1.9s cubic-bezier(.16,1,.3,1) both}
+/* The work that started it, credited on the title itself. */
+.inspired{display:flex;align-items:center;gap:14px;margin:26px 0 0;white-space:nowrap}
+/* Lift the title block by the height the line adds, so it clears the footer. */
+.menu-body:has(.inspired){transform:translateY(-51%)}
+.inspired::before{content:"";width:24px;height:1px;background:linear-gradient(90deg,var(--blood),#c9a66b80)}
+.inspired-label{font-size:8.5px;font-weight:600;letter-spacing:.34em;color:var(--candle)}
+.inspired-work{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;letter-spacing:.01em;color:#8e9089}
+.inspired-work i{font-style:normal;color:#c9c3b4}
+.inspired-work b{font-weight:400;color:var(--ash-dim);margin:0 4px}
+#menu:not(.hidden) .inspired{animation:rise 1.8s 2.3s cubic-bezier(.16,1,.3,1) both}
+@media(max-width:800px){.inspired{flex-wrap:wrap;row-gap:6px;white-space:normal}.inspired-work{font-size:15px}}
+@media(max-width:800px){.enter-wrap,.enter{width:100%}}
+@media(prefers-reduced-motion:reduce){#menu *{animation:none!important}.enter,.enter-eye .open,.enter-eye .look,.enter #loading-bar{transition:none}}
+
+/* ==== In-game UI: same carved-stone language as the title screen ==== */
+/* Modals: the world dims and blurs behind a candle-lit card. */
+.modal{background:radial-gradient(ellipse 60% 70% at 50% 50%,#0a0e0fe6 0%,#05080af5 70%,#030506 100%);backdrop-filter:none}
+.modal:not(.hidden) .modal-card{animation:rise 1.2s cubic-bezier(.16,1,.3,1) both}
+.modal-card{width:min(470px,100%)}
+.modal-card .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:9.5px;letter-spacing:.34em;color:var(--ash)}
+.modal-card .eyebrow::before,.modal-card .eyebrow::after{content:'';width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--blood))}
+.modal-card .eyebrow::after{transform:scaleX(-1)}
+.modal-card h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(48px,5vw,66px);line-height:1.02;letter-spacing:-.01em;margin:22px 0 18px;color:#ece4d3;text-shadow:0 1px 0 #000,0 0 30px #c9a66b26,0 14px 40px #000}
+.modal-card p{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.55;color:#b7b3a6}
+.modal-card p.subtle{font-size:16.5px;font-style:italic;color:#7d8079}
+/* Primary actions inside modals: small carved slabs. */
+.primary{--cut:7px;position:relative;isolation:isolate;min-height:58px;border:0;color:#ebe2cf;font-family:'Cormorant Garamond',Georgia,serif;font-size:15.5px;font-weight:600;letter-spacing:.28em;text-shadow:0 1px 0 #000,0 2px 2px #000c;
+  background:#0a0e0f;
+  clip-path:polygon(var(--cut) 0,calc(100% - 4px) 0,100% 5px,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,6px 100%,0 calc(100% - 6px),0 var(--cut));
+  box-shadow:inset 0 1px 0 #ffffff14,inset 0 -2px 0 #c9a66b30,inset 0 0 0 1px #0000004d;transition:letter-spacing 1s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1)}
+.primary::after{display:none}
+.primary::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#000c 0%,#0007 45%,#c9a66b2a 100%),url(/assets/limestone-basecolor.webp) center/300px;filter:grayscale(.35) brightness(.42) contrast(1.4) sepia(.2);transition:filter .6s}
+.primary:hover::before{filter:grayscale(.3) brightness(.6) contrast(1.4) sepia(.2)}
+.primary:hover{letter-spacing:.33em;transform:translateY(-1px);background:#0a0e0f;color:#fff6e4}
+.primary:active{transform:translateY(1px) scale(.99)}
+.primary span{color:var(--candle);font-family:Manrope,sans-serif}
+.modal-card .primary{width:100%;margin-top:30px}
+/* Keycaps: little stone blocks. */
+kbd{font-family:Manrope,Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;color:#d9d1bf;padding:6px 9px;min-width:28px;border:0;border-radius:2px;background:linear-gradient(180deg,#232a2b,#121718);box-shadow:inset 0 1px 0 #ffffff1a,inset 0 -2px 0 #00000080,0 2px 0 #000,0 3px 8px #0008}
+.control-grid{gap:0 34px;margin:28px 0 22px}
+.control-grid>div{padding:11px 0;border-bottom:1px solid #e4ddcf12;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9c9f97}
+/* Pause options: hairline rows, quiet controls. */
+.pause-options{gap:0;margin:24px 0 6px}
+.pause-options label{padding:14px 2px;border-bottom:1px solid #e4ddcf12;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#a3a69d}
+.pause-options .text-button{padding:14px 2px;text-align:left;border-bottom:1px solid #e4ddcf12;font-size:10px}
+.pause-options .text-button::after{bottom:-1px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:140px;height:18px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,var(--candle),#e4ddcf33)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:#e4ddcf;box-shadow:0 0 0 3px #e4ddcf1f,0 0 10px #c9a66b66}
+input[type=range]::-moz-range-track{height:1px;background:#e4ddcf33}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#e4ddcf}
+input[type=checkbox]{accent-color:var(--blood);width:14px;height:14px}
+#ending-menu{display:block;margin:14px auto 0}
+#stats{font-size:10px;letter-spacing:.3em;color:var(--ash);line-height:2.2;margin-top:18px}
+
+/* HUD: carved into the edges of the frame, never competing with it. */
+.hud-top{top:34px}
+#location{font-size:9px;letter-spacing:.34em;color:#9a9c94;display:flex;align-items:center;gap:10px}
+#location::before{content:'';width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--blood))}
+#objective{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;letter-spacing:.005em;color:#e2dacb;margin-top:9px;text-shadow:0 1px 0 #000,0 2px 14px #000,0 0 24px #0009;transition:opacity .8s}
+.chapter-mark{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;color:#c9c2b1;text-shadow:0 2px 14px #000}
+.chapter-mark span{color:#8d8f88;letter-spacing:.3em}
+#subtitle{font-size:25px;letter-spacing:.01em;color:#ece4d3;text-shadow:0 1px 0 #000,0 2px 18px #000,0 0 40px #000c;filter:blur(0);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),filter 1.2s cubic-bezier(.16,1,.3,1)}
+#subtitle[style*="opacity: 0"],#subtitle:not([style*="opacity"]){filter:blur(5px)}
+#eye-status svg{stroke:#d6cfbf;filter:drop-shadow(0 1px 4px #000)}
+#eye-label{font-size:8px;letter-spacing:.3em;color:#b7b8ae}
+.meter{height:1px;margin-top:8px;background:#ffffff14}
+.meter i{background:linear-gradient(90deg,var(--blood),#e4ddcf 45%);box-shadow:0 0 8px #e4ddcf40}
+.hud-hint{font-size:8.5px;letter-spacing:.24em;color:#c3c5bb;text-shadow:0 1px 6px #000}
+.hud-hint span{color:#6f7a73}
+#interaction{font-size:10.5px;letter-spacing:.26em;color:#ece4d3;text-shadow:0 1px 0 #000,0 2px 10px #000}
+#interact-progress{background:linear-gradient(90deg,var(--candle),var(--blood));height:1px}
+#interaction.locked{color:#b4ad9e}#interaction.locked kbd,#interaction.locked #interact-progress{display:none}
+#light-prompt{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.28em;color:#e2dacb;text-shadow:0 2px 10px #000;animation:fade 1.4s cubic-bezier(.16,1,.3,1) both}
+#reticle{background:#e4ddcfa6;box-shadow:0 0 4px #000}
+#reticle.interactive{border-color:var(--candle);box-shadow:0 0 10px #c9a66b55;transition:all .35s cubic-bezier(.16,1,.3,1)}
+#notice{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:17px;letter-spacing:.01em;padding:13px 24px;background:linear-gradient(180deg,#0e1415f0,#080c0df5);border-top:1px solid #e4ddcf1f;box-shadow:0 20px 40px #000a}
+#damage{background:radial-gradient(ellipse at center,transparent 35%,#5a120ecc 100%)}
+@media(prefers-reduced-motion:reduce){.modal:not(.hidden) .modal-card,#light-prompt{animation:none}}
+
+/* Chapter title cards */
+.chapter-card{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;opacity:0;pointer-events:none;transition:opacity 1.8s cubic-bezier(.16,1,.3,1)}
+.chapter-card.show{opacity:1}
+#chapter-numeral{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;letter-spacing:.5em;color:#a1987f;text-shadow:0 2px 12px #000}
+#chapter-title{margin:8px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(54px,7vw,108px);letter-spacing:.12em;text-transform:uppercase;color:#ece4d2;text-shadow:0 2px 30px #000,0 0 70px #000;transition:letter-spacing 5s cubic-bezier(.16,1,.3,1)}
+.chapter-card.show #chapter-title{letter-spacing:.2em}
+.chapter-card .rule{display:block;width:140px;height:1px;margin:16px auto 14px;background:linear-gradient(90deg,transparent,#9a2b24,transparent)}
+#chapter-line{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px;color:#bdb5a3;text-shadow:0 2px 14px #000}
+/* The note in his hand */
+.note-view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 52%,#05030200 0%,#050302b8 62%,#020101f2 100%);opacity:0;transition:opacity .38s ease;z-index:3}
+.note-view.open{opacity:1}
+.note-paper{position:relative;width:min(470px,84vw);padding:46px 48px 38px;transform:rotate(-1.4deg) translateY(10px);transition:transform .6s cubic-bezier(.16,1,.3,1);
+  background:radial-gradient(circle at 17% 21%,#6e4c1f2a 0 7px,transparent 9px),radial-gradient(circle at 79% 84%,#5d3d1638 0 10px,transparent 13px),radial-gradient(circle at 63% 12%,#6e4c1f1f 0 4px,transparent 6px),
+  linear-gradient(90deg,transparent 49.7%,#00000024 50%,#ffffff12 50.3%,transparent 50.6%),linear-gradient(0deg,transparent 33%,#00000012 33.3%,transparent 33.6%),
+  radial-gradient(ellipse at 46% 38%,#ebdfc4 0%,#dccaa4 58%,#b49c6e 100%);
+  box-shadow:0 34px 90px #000d,inset 0 0 70px #7a4f2a44,inset 0 0 0 1px #00000026}
+.note-view.open .note-paper{transform:rotate(-1.4deg) translateY(0)}
+.note-paper::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 88% 0%,#b8251633 0%,transparent 55%);mix-blend-mode:multiply}
+.note-ink{font-family:'Nothing You Could Do',cursive;color:#2a2018;font-size:21px;line-height:1.6;letter-spacing:.01em}
+.note-ink p{margin:0 0 11px}
+.note-ink p:nth-child(odd){transform:rotate(.5deg)}
+.note-ink s{text-decoration-thickness:2px;opacity:.78}
+.note-ink .last{margin-top:20px;font-size:23px;transform:rotate(-1.2deg)}
+.note-ink .sign{text-align:right;margin-top:14px}
+.note-hint{margin-top:28px;font-size:9px;letter-spacing:.32em;color:#a8a290;display:flex;gap:11px;align-items:center;text-shadow:0 2px 8px #000}
+/* The Book of the Watch */
+.book-view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,#0503020d 0%,#050302c4 60%,#010000f5 100%);opacity:0;transition:opacity .4s ease;z-index:3}
+.book-view.open{opacity:1}
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(1000px,94vw);height:min(640px,78vh);transform:perspective(1600px) rotateX(4deg) translateY(12px);transition:transform .7s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 40px 60px #000e)}
+.book-view.open .book{transform:perspective(1600px) rotateX(2deg) translateY(0)}
+.book::before{content:'';position:absolute;inset:-14px -16px;background:linear-gradient(90deg,#2a120b,#3d1c12 48%,#170905 50%,#3d1c12 52%,#2a120b);border-radius:6px;z-index:-1;box-shadow:inset 0 0 0 2px #00000055}
+.page{position:relative;overflow:hidden;padding:44px 46px 40px;color:#2b2118;
+  background:radial-gradient(circle at 22% 78%,#6b4a2018 0 22px,transparent 40px),radial-gradient(circle at 80% 14%,#5c3d1620 0 14px,transparent 30px),
+  linear-gradient(90deg,#c8b38a 0%,#e6d8b6 12%,#ece0c2 60%,#dccaa2 100%)}
+.page.left{background:radial-gradient(circle at 70% 85%,#6b4a201c 0 18px,transparent 38px),linear-gradient(90deg,#d8c59c 0%,#ece0c2 40%,#e3d3ae 88%,#bba47a 100%);box-shadow:inset -26px 0 40px -18px #3a2412aa}
+.page.right{box-shadow:inset 26px 0 40px -18px #3a2412aa}
+.page::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#5a3c1a2e 100%)}
+.entry{margin:0 0 20px}
+.entry p{margin:0 0 6px}
+.entry .date{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#7a2a1e;margin-bottom:4px}
+.entry .signed{display:block;text-align:right;font-size:.9em;opacity:.85}
+.monk,.tudor,.copper{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;line-height:1.45}
+.monk{color:#33261a}.monk .rubric{color:#8b2a1f;font-style:normal;letter-spacing:.04em}
+.tudor{color:#2a2016;letter-spacing:.01em}
+.copper{color:#1e2230;font-size:19px}
+.quarry{font-family:Manrope,Arial,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.08em;line-height:1.6;color:#2b2520}
+.pencil{font-family:'Nothing You Could Do',cursive;font-size:17px;line-height:1.5;color:#55524c}
+.biro{font-family:'Nothing You Could Do',cursive;font-size:18px;line-height:1.5;color:#1f2a4a}
+.entry.last{margin-top:30px}.entry.last p{font-size:22px;transform:rotate(-1.5deg)}
+.entry.last .plea{margin-top:22px;font-size:27px;line-height:1.35;transform:rotate(-2.5deg);color:#14204a}
+.frontis{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center}
+.frontis .ornament{font-size:30px;color:#8b2a1f}
+.frontis h3{margin:12px 0 2px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:36px;letter-spacing:.14em;text-transform:uppercase;color:#2a1d14}
+.frontis .subtitle{margin:0 0 30px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;color:#5a4632}
+.frontis .uncial{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;letter-spacing:.06em;color:#3a2516}
+.frontis .gloss{margin:4px 0 34px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:15px;color:#6b5843}
+.frontis .marginal{max-width:300px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:14px;line-height:1.5;color:#6d3b2a;transform:rotate(-2deg)}
+.card.printed{margin:6px 4px;padding:26px 26px 18px;background:linear-gradient(#efe6cf,#e5d8b8);border:1px solid #6e5a3c;outline:3px double #6e5a3c55;outline-offset:-9px;box-shadow:0 6px 16px #3a24124d;transform:rotate(.6deg);font-family:'Cormorant Garamond',Georgia,serif;color:#221810}
+.card.printed h4{margin:0 0 14px;text-align:center;font-weight:600;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.card.printed ol{margin:0;padding-left:22px;font-size:15.5px;line-height:1.45;list-style:upper-roman}
+.card.printed li{margin-bottom:5px}
+.card.printed .imprint{display:block;margin-top:12px;text-align:center;font-size:11px;letter-spacing:.3em;color:#6e5a3c}
+.loose-label{display:block;margin-bottom:10px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:14px;color:#6b5843}
+.letter{padding:18px 20px;background:linear-gradient(#f1ead8,#e7dcc2);box-shadow:0 8px 20px #3a24123d;transform:rotate(-1deg);font-size:15.5px;line-height:1.45}
+.letter p{margin:0 0 7px}.letter .sign{text-align:right}
+.book-hint{margin-top:26px;font-size:9px;letter-spacing:.3em;color:#a8a290;display:flex;gap:10px;align-items:center;text-shadow:0 2px 8px #000}
+.book-hint .count{margin-left:14px;color:#77736a}
+/* Scene fades for cinematic cuts */
+#fade{position:fixed;inset:0;z-index:19;pointer-events:none;background:#000;opacity:0;transition:opacity .9s ease}
+#fade.on{opacity:1}
+/* Credits */
+.credits-card h3{text-transform:uppercase;font-size:9.5px;letter-spacing:.3em;font-weight:600;color:var(--ash);margin:24px 0 8px}
+.credits-card ul{list-style:none;padding:0;margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.5;color:#c9c6b9}
+.credits-card a{color:#d4c29c;text-decoration:none;border-bottom:1px solid #d4c29c55}
+.credits-card a:hover,.credits-card a:focus-visible{color:#f3eddf;border-bottom-color:#f3eddf}
+.credits-card p.credits-note{font-size:17px;line-height:1.5;margin:6px 0 0;color:#97a098}
+/* The chapel fades in once it is fully built and its shaders are compiled. */
+#world{transition:opacity 1.6s ease}
+#world.loading{opacity:0}
+/* Ending A: Ellis's line in the Book, written as you watch. */
+.entry.ellis{margin-top:34px}
+.entry.ellis .signing{font-family:'Nothing You Could Do',cursive;font-size:25px;line-height:1.55;color:#14191f;transform:rotate(-.8deg);animation:writing 3.6s steps(48) .7s both}
+@keyframes writing{from{clip-path:inset(0 100% 100% 0)}35%{clip-path:inset(0 0 66% 0)}70%{clip-path:inset(0 0 33% 0)}to{clip-path:inset(0 0 0 0)}}
+/* While Ellis signs, the page has no controls. */
+.book-view.signing .book-hint{visibility:hidden}
+/* Prior Wakelin's letter (1539): stained vellum, a book hand, a broken red seal. */
+.note-view.vellum .note-paper{width:min(560px,88vw);background:radial-gradient(ellipse at 30% 20%,#d8c79c 0%,#c4ae7e 55%,#9c8456 100%);box-shadow:0 30px 80px #000c,inset 0 0 60px #5a40207a;transform:rotate(.8deg) translateY(10px)}
+.note-view.vellum.open .note-paper{transform:rotate(.8deg) translateY(0)}
+.note-view.vellum .note-paper::after{background:radial-gradient(circle at 92% 96%,#7a1a12 0 26px,#7a1a1200 28px),radial-gradient(ellipse at 10% 90%,#6b4a2244 0%,transparent 50%);mix-blend-mode:normal}
+.note-view.vellum .note-ink{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:#2b1d12}
+.note-view.vellum .note-ink p:nth-child(odd){transform:none}
+.note-view.vellum .note-ink b{font-weight:600;color:#3d150d}
+.note-view.vellum .note-ink .sign{margin-top:18px;text-align:right;font-size:17px}
+
+/* The opening story (src/prologue.ts): cards told between blinks over a stone angel that nears only while the eyes are shut. */
+#prologue{position:fixed;inset:0;z-index:70;overflow:hidden;background:#030405;color:var(--bone);user-select:none;transition:opacity 1.3s cubic-bezier(.16,1,.3,1)}
+html.prologue-seen #prologue:not(.playing){display:none}
+#prologue.leaving{opacity:0;pointer-events:none}
+/* No transition: the angel never moves while it can be seen. */
+.prologue-angel{--o:0;--s:.4;--x:0vw;--y:0vh;--b:4px;position:absolute;left:50%;top:38%;width:min(112vw,1490px);aspect-ratio:1490/470;opacity:var(--o);filter:blur(var(--b));transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(var(--s));transform-origin:50% 36%;pointer-events:none}
+.prologue-angel img{display:block;width:100%;height:100%;filter:brightness(.72) saturate(.7) contrast(1.06);-webkit-mask:radial-gradient(ellipse 48% 62% at 50% 40%,#000 38%,transparent 100%);mask:radial-gradient(ellipse 48% 62% at 50% 40%,#000 38%,transparent 100%)}
+.prologue-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 38%,transparent 35%,#030405 92%),linear-gradient(180deg,transparent 48%,#030405d9 76%,#030405 100%)}
+.prologue-card{position:absolute;left:50%;bottom:16%;width:min(88vw,780px);transform:translateX(-50%);text-align:center;pointer-events:none}
+.prologue-card p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(21px,2.4vw,32px);line-height:1.4;color:#e4ddcf;text-shadow:0 2px 18px #000,0 0 3px #000;animation:prologue-line 1.6s calc(.2s + var(--i,0) * .5s) cubic-bezier(.16,1,.3,1) both}
+.prologue-card em{font-style:normal;color:#f2e8d2}
+.prologue-eyebrow{display:block;margin-bottom:18px;font-size:9.5px;font-weight:600;letter-spacing:.42em;color:var(--candle);animation:prologue-line 1.4s cubic-bezier(.16,1,.3,1) both}
+.prologue-card p.prologue-sign{margin-top:20px;font-family:'Nothing You Could Do',cursive;font-style:normal;font-size:clamp(19px,1.8vw,25px);color:#c9b48c}
+.prologue-card.logo{bottom:auto;top:50%;transform:translate(-50%,-50%)}
+.prologue-card.logo img{display:block;width:auto;height:clamp(40px,5.6vw,64px);margin:0 auto 24px;animation:prologue-line 1.8s .1s cubic-bezier(.16,1,.3,1) both}
+.prologue-card.logo p{font-family:Manrope,Arial,sans-serif;font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.42em;color:var(--ash);animation-delay:.7s}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* The opening screen: the click that lets sound play. */
+#prologue.gate{cursor:pointer}
+#prologue.gate .prologue-hint>span{visibility:hidden}
+.prologue-card.gate{bottom:auto;top:50%;transform:translate(-50%,-50%)}
+.prologue-card.gate p{font-size:clamp(26px,3.2vw,44px)}
+.gate-prompt{display:inline-flex;align-items:center;gap:16px;margin-top:38px;font-size:9.5px;font-weight:600;letter-spacing:.42em;color:var(--candle);animation:prologue-line 1.6s .9s cubic-bezier(.16,1,.3,1) both,gate-breathe 3.2s 2.6s ease-in-out infinite}
+.gate-prompt svg{width:34px;height:auto}
+@keyframes gate-breathe{50%{opacity:.4}}
+/* The last card: carved letters. A small, wide DON'T; BLINK in stone, its I an open eye that weeps; a red rule; one more line. */
+.prologue-card.final{bottom:6%;width:96vw}
+.final-type{display:flex;flex-direction:column;align-items:center;font-size:16px}
+.final-small{margin-right:-1.1em;font-size:clamp(11px,1.05vw,15px);font-weight:600;letter-spacing:1.1em;color:#dccfb5;text-shadow:0 2px 12px #000;animation:final-track 2.8s .3s cubic-bezier(.16,1,.3,1) both}
+.final-word{display:flex;align-items:baseline;margin-top:.1em;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(84px,15vw,232px);line-height:.86;filter:drop-shadow(0 .025em 0 #000) drop-shadow(0 .02em .06em #000) drop-shadow(0 0 .3em #9a2b2466)}
+.final-word span{background:linear-gradient(180deg,#fff6e4 0%,#d6c8ad 34%,#93856d 60%,#3f362d 100%),url(/assets/limestone-basecolor.webp) center/40vw;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;color:transparent;animation:final-carve 1.5s cubic-bezier(.2,.7,.2,1) both}
+.final-word span:nth-child(1){animation-delay:.05s}.final-word span:nth-child(2){animation-delay:.13s}.final-word span:nth-child(4){animation-delay:.21s}.final-word span:nth-child(5){animation-delay:.29s}
+/* The carved eye is the I. Flex lines up the image's bottom edge with the baseline (margins do not count), so it is moved down by the drip's share (23%) to stand its lens on the baseline. */
+.final-eye{display:block;flex:none;position:relative;top:.212em;width:auto;height:.92em;margin:0 .03em;filter:drop-shadow(0 0 .045em #b0281fa0);transform-origin:50% 36%;clip-path:inset(-.25em -.25em 23% -.25em);animation:final-eye-open 1s 1.15s cubic-bezier(.34,1.56,.64,1) both,eye-drip 3.4s 2.2s cubic-bezier(.5,0,.2,1) forwards}
+/* The opening screen: a stone slit that strains to open, and opens on the click. */
+.gate-eye{display:block;width:auto;height:clamp(220px,42vh,440px);margin:0 auto 30px;filter:drop-shadow(0 0 22px #9a2b2440) brightness(.9);transform:scaleX(.06);transform-origin:50% 36%;clip-path:inset(-60px -60px 23% -60px);animation:prologue-fade 2s .3s both,gate-strain 5.5s 2.4s ease-in-out infinite;transition:transform .55s cubic-bezier(.34,1.56,.64,1),clip-path .9s .3s cubic-bezier(.3,0,.2,1),filter .6s}
+#prologue.waking .gate-eye{animation:none;transform:none;clip-path:inset(-60px);filter:drop-shadow(0 0 26px #b0281f80) brightness(1)}
+#prologue.waking .prologue-card.gate>:not(.gate-eye){opacity:0;transition:opacity .4s}
+@keyframes final-eye-open{from{transform:scaleX(.07);opacity:.7}to{transform:none;opacity:1}}
+/* The clip leaves room on three sides for the red glow; only its bottom edge moves. */
+@keyframes eye-drip{from{clip-path:inset(-.25em -.25em 23% -.25em)}to{clip-path:inset(-.25em)}}
+@keyframes gate-strain{0%,62%,100%{transform:scaleX(.06)}70%{transform:scaleX(.16)}74%{transform:scaleX(.09)}79%{transform:scaleX(.2)}86%{transform:scaleX(.06)}}
+.final-rule{display:block;width:min(48vw,560px);height:1px;margin:30px auto 22px;background:linear-gradient(90deg,transparent,#9a2b24 28%,#d4483c 50%,#9a2b24 72%,transparent);box-shadow:0 0 14px #c0392b66;animation:final-rule 1.8s 1.6s cubic-bezier(.16,1,.3,1) both}
+.final-under{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(17px,1.7vw,24px);letter-spacing:.06em;color:#bfae8d;text-shadow:0 2px 14px #000;animation:prologue-line 1.8s 2.2s cubic-bezier(.16,1,.3,1) both}
+@keyframes final-track{from{opacity:0;letter-spacing:2.4em;margin-right:-2.4em;filter:blur(5px)}to{opacity:1;letter-spacing:1.1em;margin-right:-1.1em;filter:blur(0)}}
+@keyframes final-carve{0%{opacity:0;transform:translateY(.04em) scale(1.06);filter:blur(12px)}38%{opacity:.85;filter:blur(1px)}46%{opacity:.25}58%{opacity:1;transform:none;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes final-rule{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+@keyframes prologue-line{from{opacity:0;filter:blur(7px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+/* The lids: shadows past their edges, so a half-open eye still darkens the frame. */
+.prologue-lids i{position:absolute;left:-3%;right:-3%;height:51%;background:#000;box-shadow:0 0 70px 34px #000;transition:transform .34s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.prologue-lids i:first-child{top:0;transform:translateY(-135%)}
+.prologue-lids i:last-child{bottom:0;transform:translateY(135%)}
+#prologue.shut .prologue-lids i{transform:none;transition-duration:.13s;transition-timing-function:cubic-bezier(.6,0,.9,.4)}
+.prologue-hint{position:absolute;right:4.3%;bottom:26px;display:flex;align-items:center;gap:22px;font-size:8px;letter-spacing:.28em;color:var(--ash)}
+.prologue-hint kbd{margin-right:8px}
+#prologue-skip{display:flex;align-items:center;font-size:8px;letter-spacing:.28em;color:var(--ash);cursor:pointer}
+#prologue-skip:hover,#prologue-skip:focus-visible{color:var(--bone)}
+.prologue-progress{position:absolute;left:0;right:0;bottom:0;height:1px;background:#ffffff0a}
+.prologue-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#c9a66b22,#c9a66b);transition:width .9s cubic-bezier(.16,1,.3,1)}
+.prologue-card p{text-wrap:balance}
+@media (max-width:640px){.gate-eye{height:30vh;margin-bottom:24px}.prologue-card{bottom:19%}.prologue-card p{font-size:19px}.prologue-card.final{bottom:15%}.final-rule{margin:22px auto 16px}.prologue-hint{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.prologue-lids i,#prologue.shut .prologue-lids i{transition-duration:.2s}.prologue-card p,.prologue-card img,.prologue-eyebrow,.gate-prompt,.final-small,.final-word span,.final-rule,.final-under{animation-name:prologue-fade}.final-eye,.gate-eye{animation:none!important;transition:none!important;transform:none!important;clip-path:none!important}}
+@keyframes prologue-fade{from{opacity:0}to{opacity:1}}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run Tests on Source Save",
+      "trigger": "PostFileSave",
+      "description": "Runs the full regression test suite whenever a TypeScript source or test file is saved. Keeps the visibility, horror, and angel capture contracts verified continuously.",
+      "matcher": "src/.*\\\\.ts$|tests/.*\\\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node --import tsx --test tests/*.test.ts 2>&1 | tail -20",
+        "timeout": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Close, intimate sound of a small oil lamp flame starving and guttering out: irregular soft crackles and sputters of a dying wick, weaker and further apart, ending with one tiny final puff, then silence. Very quiet room. No music, no voices.",
+  "duration_seconds": 3.2,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

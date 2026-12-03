@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Visibility Invariant Guard",
+      "trigger": "PostFileSave",
+      "description": "Reminds the agent of the critical visibility invariants whenever the core observation files are modified.",
+      "matcher": "src/(visibility|illumination|angels)\\\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file in src/visibility.ts, src/illumination.ts, or src/angels.ts was just modified. Before proceeding:\n\n1. Remind yourself of the conservative observation rule: uncertainty always resolves to TRUE (angel is frozen), never FALSE (angel is free to move).\n2. Check that the single-solid occlusion rule is intact: `solids.some(solid => points.every(...))` — one solid must cover ALL corners. Never allow multiple solids to collectively hide the angel.\n3. Confirm that observation bounds (`observationBounds()`) still cover all 4 morph poses at all yaw angles.\n4. Suggest running: `node --import tsx --test tests/visibility.test.ts tests/illumination.test.ts tests/angel-capture.test.ts`"
+      }
+    }
+  ]
+}

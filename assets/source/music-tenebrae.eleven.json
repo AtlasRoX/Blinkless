@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/sound-generation",
+  "text": "Cinematic horror riser for candles going out one by one in a dark cathedral: starts almost silent, a slow swelling cluster of dissonant low strings and a distant wordless choir rising in tension over soft rhythmic ticking, building to one enormous deep sub-bass stone boom at the very end, then instant silence. No melody, no drum kit, no words.",
+  "duration_seconds": 7.6,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v2"
+}

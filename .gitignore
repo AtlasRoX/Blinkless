@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env*
+!.env.example
+output/
+tools/
+*.log
+.vercel/
+assets/source/*.job.json
+assets/source/*.result.json
+*.blend1
+*.pem
+*.key
+
+# Re-downloadable originals: scripts/fetch-sketchfab.mjs and scripts/fetch-polyhaven.mjs fetch
+# them again. Their credit .json files, the fitted scans and the prepared props stay tracked.
+assets/source/sketchfab/raw/
+assets/source/sketchfab/*.glb
+assets/source/polyhaven/*/
+assets/source/polyhaven/*.glb
