@@ -1,3 +1,25 @@
 {
-  "mcpServers": {}
+  "mcpServers": {
+    "kiln_workspace": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\Users\\ghotc\\kiln-install\\node_modules\\@instruktlabs\\kiln\\dist\\mcp-server.mjs"],
+      "env": {
+        "KILN_PROGRAM_STORE": "X:\\hiii\\.kiln\\programs",
+        "KILN_RENDER": "auto",
+        "KILN_WORKSPACE": "X:\\hiii"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+    }
+  }
 }
