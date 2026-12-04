@@ -146,6 +146,8 @@ class Narrator {
 }
 
 export function prologueSeen(): boolean {
+  // Skip on reload (same browser session) but play again in a fresh tab.
+  if (sessionStorage.getItem(SEEN_KEY) === '1') return true;
   try {
     return localStorage.getItem(SEEN_KEY) === '1';
   } catch {
@@ -305,6 +307,7 @@ async function tell({ muted, fromGesture }: { muted: boolean; fromGesture: boole
   skipButton.removeEventListener('click', skip);
   if (menu) menu.inert = false;
   try {
+    sessionStorage.setItem(SEEN_KEY, '1');
     localStorage.setItem(SEEN_KEY, '1');
   } catch {
     /* Private browsing: the story plays again next time. */
