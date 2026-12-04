@@ -3,6 +3,7 @@
 // watched, as in the game. Its sound is in src/prologue-score.ts.
 
 import { PrologueScore,type PrologueMood } from './prologue-score';
+import { PrologueVisuals,type PrologueFx,type PrologueTone } from './prologue-visuals';
 
 type Beat = {
   /** Small capitals above the lines: a year, a time. */
@@ -13,6 +14,8 @@ type Beat = {
   logo?: { src: string; alt: string; width: number; height: number };
   /** A handwritten signature under the lines. */
   sign?: string;
+  /** The designer's mark under the lines, instead of a handwritten signature. */
+  signLogo?: { src: string; alt: string; width: number; height: number };
   /** The last card: carved letters, alone, after a breath of silence. */
   final?: boolean;
   /** Index into ANGEL_STAGES: how close the angel stands. */
@@ -21,26 +24,31 @@ type Beat = {
   mood?: PrologueMood;
   /** Seconds after the card opens for the cold sting of something gone. */
   reveal?: number;
+  /** The colour of the room behind the card. */
+  tone?: PrologueTone;
+  /** An effect over the picture for this card only. */
+  fx?: PrologueFx;
+  /** How the eyes close before this card: a quick double blink, a heavy slow one, or a fearful flutter. */
+  blink?: 'double' | 'slow' | 'flutter';
+  /** A whispered voice-over in /assets (optional: the card plays without it). */
+  voice?: string;
 };
 
 type Stage = { opacity: number; scale: number; x: number; y: number; blur: number };
 
 const BEATS: Beat[] = [
-  { logo: { src: '/assets/chronostrider-logo.webp', alt: 'Team ChronoStrider', width: 455, height: 144 }, lines: ['TEAM CHRONOSTRIDER PRESENTS'], angel: 0, mood: { box: 1 } },
-  { logo: { src: '/assets/atlasrox-logo.webp', alt: 'AtlasRoX', width: 240, height: 96 }, lines: ['A STORY FROM ITS DESIGNER'], angel: 0 },
-  { eyebrow: '2007', lines: ['I was four years old', 'the first time I saw them.'], angel: 0 },
-  { lines: ['An episode of <em>Doctor Who</em> called <em>Blink</em>.', 'A stone angel in a garden, its face in its hands.'], angel: 1 },
-  { lines: ['Every time she looked away,', 'it was closer.'], angel: 2 },
+  { logo: { src: '/assets/chronostrider-logo.webp', alt: 'Team ChronoStrider', width: 455, height: 144 }, lines: ['TEAM CHRONOSTRIDER PRESENTS'], angel: 0, mood: { box: 1 }, tone: 'warm' },
+  { logo: { src: '/assets/ghostcache-logo.webp', alt: 'GhostCache_', width: 311, height: 132 }, lines: ['A STORY FROM ITS DESIGNER'], angel: 0, tone: 'warm' },
+  { eyebrow: '2007', lines: ['I was four years old', 'the first time I saw them.'], angel: 0, voice: 'vo-prologue-1', tone: 'warm' },
+  { lines: ['A stone angel, its face in its hands.', 'Every time she looked away,', 'it was closer.'], angel: 2, voice: 'vo-prologue-2', tone: 'cold', blink: 'slow' },
   // The music box stops dead on the warning.
-  { lines: ['A man on a television warned her:', '“Don’t blink.”'], angel: 3, mood: { box: 0 } },
-  { lines: ['That night I didn’t sleep.', 'I kept my eyes on the dark corner of my room.', 'I knew what happens when you close them.'], angel: 4, mood: { tick: true, breath: true } },
-  { eyebrow: 'YEARS LATER', lines: ['I learned where they began.', 'Steven Moffat, who wrote them, once found a weeping angel', 'inside a chained-up graveyard in Dorset.'], angel: 5, mood: { tick: false, breath: false, bed: 'dark' } },
-  { lines: ['Long after, he went back with his son.', 'The warning sign was still there.', 'The angel was gone.'], angel: 6, reveal: 1.25 },
-  { lines: ['And one day, years after that sleepless night,', 'I saw one again. I told myself it was only stone.', 'I still didn’t look away.'], angel: 7, mood: { bed: 'vigil', heart: 60 } },
-  { lines: ['So we built a chapel', 'and filled it with them.'], angel: 8, mood: { heart: 76 } },
+  { lines: ['A man on a television warned her:', '“Don’t blink.”'], angel: 3, mood: { box: 0 }, voice: 'vo-prologue-3', tone: 'cold', fx: 'static', blink: 'double' },
+  { lines: ['That night I didn’t sleep.', 'I kept my eyes on the dark corner of my room.'], angel: 4, mood: { tick: true, breath: true }, voice: 'vo-prologue-4', tone: 'dread', fx: 'moon', blink: 'flutter' },
+  { eyebrow: 'YEARS LATER', lines: ['I saw one again. I told myself it was only stone.', 'I still didn’t look away.'], angel: 7, mood: { tick: false, breath: false, bed: 'vigil', heart: 60 }, reveal: 1.6, voice: 'vo-prologue-5', tone: 'dread', blink: 'slow' },
+  { lines: ['So we built a chapel', 'and filled it with them.'], angel: 8, mood: { heart: 76 }, voice: 'vo-prologue-6', tone: 'blood' },
   // The lullaby comes back, winding down and out of tune.
-  { lines: ['This is the fear that kept a four-year-old awake.', 'Now it is yours.'], sign: 'AtlasRoX', angel: 9, mood: { heart: 96, box: 2 } },
-  { lines: ['Don’t blink.'], final: true, angel: 10 },
+  { lines: ['This is the fear that kept a four-year-old awake.', 'Now it is yours.'], signLogo: { src: '/assets/ghostcache-logo.webp', alt: 'GhostCache_', width: 311, height: 132 }, angel: 9, mood: { heart: 96, box: 2 }, voice: 'vo-prologue-7', tone: 'blood', blink: 'slow' },
+  { lines: ['Don’t blink.'], final: true, angel: 10, voice: 'vo-prologue-8', tone: 'blood' },
 ];
 
 /** Far and blurred at the edges of the dark, then nearer at every blink, then face to face. x is in vw, y in vh. */
@@ -68,9 +76,74 @@ const CLOSE_MS = 130;
 const SHUT_MS = 170;
 /** The silence before the last card. */
 const HUSH_MS = 1150;
+/** A heavy blink: the lids take their time, and the dark holds a moment longer. */
+const HEAVY_SHUT_MS = 1050;
 const ADVANCE_KEYS = ['Space', 'Enter', 'ArrowRight'];
 
 let running: Promise<void> | null = null;
+
+/** The whispered voice-over. Missing files or blocked playback simply mean a silent card. */
+class Narrator {
+  private clip: HTMLAudioElement | null = null;
+  private ctx: AudioContext | null = null;
+  private analyser: AnalyserNode | null = null;
+  private samples: Uint8Array | null = null;
+  constructor(private readonly muted: boolean) {}
+  private listen(): void {
+    if (this.ctx) return;
+    try {
+      this.ctx = new AudioContext();
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 512;
+      this.analyser.smoothingTimeConstant = 0.55;
+      this.analyser.connect(this.ctx.destination);
+      this.samples = new Uint8Array(this.analyser.fftSize);
+    } catch {
+      this.ctx = null;
+      this.analyser = null;
+    }
+  }
+  /** Starts the clip; resolves with its length in seconds (0 when nothing plays). */
+  async play(name: string): Promise<number> {
+    this.stop();
+    if (this.muted) return 0;
+    this.listen();
+    const clip = new Audio(`/assets/${name}.mp3`);
+    clip.volume = 1;
+    if (this.ctx && this.analyser) {
+      void this.ctx.resume();
+      this.ctx.createMediaElementSource(clip).connect(this.analyser);
+    }
+    this.clip = clip;
+    try {
+      await clip.play();
+    } catch {
+      if (this.clip === clip) this.clip = null;
+      return 0;
+    }
+    return Number.isFinite(clip.duration) ? clip.duration : 0;
+  }
+  /** How loud the voice is right now, 0 to 1. Reads into one reused buffer: safe every frame. */
+  level(): number {
+    if (!this.clip || !this.analyser || !this.samples) return 0;
+    this.analyser.getByteTimeDomainData(this.samples as Uint8Array<ArrayBuffer>);
+    let sum = 0;
+    for (let i = 0; i < this.samples.length; i++) {
+      const d = (this.samples[i] - 128) / 128;
+      sum += d * d;
+    }
+    return Math.min(1, Math.sqrt(sum / this.samples.length) * 4.5);
+  }
+  stop(): void {
+    this.clip?.pause();
+    this.clip = null;
+  }
+  dispose(): void {
+    this.stop();
+    void this.ctx?.close();
+    this.ctx = null;
+  }
+}
 
 export function prologueSeen(): boolean {
   try {
@@ -108,6 +181,7 @@ async function tell({ muted, fromGesture }: { muted: boolean; fromGesture: boole
   };
   if (fromGesture) unlock();
 
+  const narrator = new Narrator(muted);
   let skipped = false;
   let gated = !fromGesture;
   let wake: (() => void) | null = null;
@@ -156,6 +230,9 @@ async function tell({ muted, fromGesture }: { muted: boolean; fromGesture: boole
   root.classList.add('playing', 'shut');
   setStage(angel, ANGEL_STAGES[0]);
   progress.style.width = '0';
+  const visuals = new PrologueVisuals(root);
+  visuals.start();
+  visuals.listen(() => narrator.level());
   const ready = Promise.race([preload(), pause(1500)]);
 
   if (gated) {
@@ -187,32 +264,42 @@ async function tell({ muted, fromGesture }: { muted: boolean; fromGesture: boole
       root.classList.add('shut');
       await pause(CLOSE_MS + HUSH_MS);
     } else {
+      await preBlinks(root, beat.blink, () => audio.score?.blink(null));
+      root.classList.toggle('heavy', beat.blink === 'slow');
       root.classList.add('shut');
       const next = ANGEL_STAGES[beat.angel];
       audio.score?.blink(beat.angel !== stage && next.opacity > 0 ? { pan: next.x / 30, near: beat.angel / (ANGEL_STAGES.length - 1), first: stage === 0 } : null);
-      await pause(CLOSE_MS + SHUT_MS);
+      await pause(beat.blink === 'slow' ? HEAVY_SHUT_MS : CLOSE_MS + SHUT_MS);
     }
+    narrator.stop();
     if (skipped) break;
     // Only now, unseen, does the angel move.
     render(card, beat);
     setStage(angel, ANGEL_STAGES[beat.angel]);
     stage = beat.angel;
     if (beat.mood) audio.score?.set(beat.mood);
+    visuals.set({ tone: beat.tone, fx: beat.fx ?? null, heart: beat.mood?.heart });
     progress.style.width = `${((i + 1) / BEATS.length) * 100}%`;
     root.classList.remove('shut');
+    root.classList.add('refocus');
+    window.setTimeout(() => root.classList.remove('refocus'), 1200);
     if (beat.final) audio.score?.impact();
     if (beat.reveal) audio.score?.reveal(beat.reveal);
-    await hold(holdMs(beat));
+    const spoken = beat.voice ? await narrator.play(beat.voice) : 0;
+    await hold(Math.max(holdMs(beat), spoken > 0 ? spoken * 1000 + 700 : 0));
   }
 
   // The eyes close one last time and open on the chapel.
+  narrator.stop();
   root.classList.add('shut');
   const quiet = audio.score?.close(skipped ? 0.6 : 2.6);
   await pause(CLOSE_MS + SHUT_MS + 250);
   root.classList.add('leaving');
   await pause(1300);
-  root.classList.remove('playing', 'leaving', 'shut', 'gate', 'waking');
+  root.classList.remove('playing', 'leaving', 'shut', 'gate', 'waking', 'heavy', 'refocus');
   card.replaceChildren();
+  visuals.stop();
+  narrator.dispose();
   window.removeEventListener('keydown', onKey);
   root.removeEventListener('click', onClick);
   skipButton.removeEventListener('click', skip);
@@ -224,6 +311,19 @@ async function tell({ muted, fromGesture }: { muted: boolean; fromGesture: boole
   }
   document.documentElement.classList.add('prologue-seen');
   await quiet;
+}
+
+/** Short blinks before the real one: the card is unchanged, so the angel cannot have moved. */
+async function preBlinks(root: HTMLElement, style: Beat['blink'], tick: () => void): Promise<void> {
+  const count = style === 'double' ? 1 : style === 'flutter' ? 3 : 0;
+  for (let i = 0; i < count; i++) {
+    root.classList.remove('heavy');
+    root.classList.add('shut');
+    tick();
+    await new Promise<void>((resolve) => setTimeout(resolve, 120));
+    root.classList.remove('shut');
+    await new Promise<void>((resolve) => setTimeout(resolve, 170 + i * 45));
+  }
 }
 
 /** Before the story: the one click that lets the browser play sound. */
@@ -244,13 +344,14 @@ function render(card: HTMLElement, beat: Beat): void {
     parts.push(
       `<p class="visually-hidden">${beat.lines[0]}</p>`,
       '<div class="final-type" aria-hidden="true"><span class="final-small">DON’T</span>',
-      `<span class="final-word"><span>B</span><span>L</span>${EYE.replace('{0}', 'final-eye')}<span>N</span><span>K</span></span>`,
+      '<span class="final-word"><img class="final-blink" src="/assets/prologue-blink.webp" alt="" width="1200" height="365" decoding="async"/></span>',
       '<i class="final-rule"></i><span class="final-under">Not even once.</span></div>',
     );
   } else {
     if (beat.logo) parts.push(`<img src="${beat.logo.src}" alt="${beat.logo.alt}" width="${beat.logo.width}" height="${beat.logo.height}"/>`);
     if (beat.eyebrow) parts.push(`<span class="prologue-eyebrow">${beat.eyebrow}</span>`);
     beat.lines.forEach((line, i) => parts.push(`<p style="--i:${i}">${line}</p>`));
+    if (beat.signLogo) parts.push(`<img class="prologue-sign-logo" style="--i:${beat.lines.length + 0.6}" src="${beat.signLogo.src}" alt="${beat.signLogo.alt}" width="${beat.signLogo.width}" height="${beat.signLogo.height}"/>`);
     if (beat.sign) parts.push(`<p class="prologue-sign" style="--i:${beat.lines.length + 0.6}">${beat.sign}</p>`);
   }
   // Every string comes from BEATS and EYE above: static, trusted markup.
@@ -268,13 +369,13 @@ function setStage(angel: HTMLElement, stage: Stage): void {
 /** Long enough to read at an unhurried pace, including the staggered fade of each line. */
 function holdMs(beat: Beat): number {
   if (beat.final) return 5200;
-  if (beat.logo) return 2800;
+  if (beat.logo) return 2300;
   const chars = beat.lines.reduce((n, line) => n + line.replace(/<[^>]+>/g, '').length, 0) + (beat.sign?.length ?? 0);
-  return Math.min(7000, Math.max(2800, 1400 + chars * 45 + beat.lines.length * 450));
+  return Math.min(6000, Math.max(2600, 1200 + chars * 40 + beat.lines.length * 350));
 }
 
 function preload(): Promise<unknown> {
-  const sources = ['/assets/prologue-angel.webp', '/assets/prologue-eye.webp', '/assets/limestone-basecolor.webp', ...BEATS.flatMap((beat) => (beat.logo ? [beat.logo.src] : []))];
+  const sources = ['/assets/prologue-angel.webp', '/assets/prologue-eye.webp', '/assets/limestone-basecolor.webp', '/assets/prologue-blink.webp', ...BEATS.flatMap((beat) => (beat.logo ? [beat.logo.src] : [])), ...BEATS.flatMap((beat) => (beat.signLogo ? [beat.signLogo.src] : []))];
   return Promise.all(
     sources.map((src) => {
       const image = new Image();

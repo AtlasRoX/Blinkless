@@ -23,7 +23,7 @@ import { BOOK,SIGNED } from './watchbook';
 import { floorAt,placeName } from './levels';
 import { makeLightPool,type LightPool } from './lightpool';
 import { addLod,updateLods,lodReady,lodStats } from './lod';
-import { playPrologue,prologueSeen } from './prologue';
+import { playPrologue } from './prologue';
 import { MenuAmbience } from './menu-ambience';
 const MENU_FOV=56,PLAY_FOV=64;const menuCam={x:0,y:0};
 startMenuDread();
@@ -33,7 +33,7 @@ const updateMenuSound=()=>menuSound.setActive(onTitle&&!telling);
 function tellStory(muted:boolean,fromGesture:boolean){telling=true;updateMenuSound();void playPrologue({muted,fromGesture}).finally(()=>{telling=false;updateMenuSound();});}
 updateMenuSound();
 // The story behind the game, told once while the chapel loads; THE STORY on the title replays it.
-if(!prologueSeen())tellStory(false,false);
+tellStory(false,false);
 
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const show=(id:string,v:boolean)=>$(id).classList.toggle('hidden',!v);

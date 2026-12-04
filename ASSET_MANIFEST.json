@@ -1,5 +1,5 @@
 {
-  "runtimeBytes": 38911551,
+  "runtimeBytes": 39868220,
   "runtime": [
     {
       "file": "public/assets/ambrose.glb",
@@ -167,6 +167,11 @@
       "sha256": "7393ef8feccda2145a5ae209ac3f3aed0b23037fef75d8b9de1289c43e53f3c2"
     },
     {
+      "file": "public/assets/ghostcache-logo.webp",
+      "bytes": 13020,
+      "sha256": "ab6de58626508f45e9be267ac4e33690f2bf0d59366b434cc846ffbc80cdcd50"
+    },
+    {
       "file": "public/assets/hands.glb",
       "bytes": 2158088,
       "sha256": "e45d88e695949b3e25a44cc6914277594cbdc986562da6fb9d9a8ebad17de875"
@@ -247,6 +252,11 @@
       "sha256": "e139f845398209ddb7a03c30ba88873451fc2f9dcee009a138435b2e4e9be9a9"
     },
     {
+      "file": "public/assets/prologue-blink.webp",
+      "bytes": 152948,
+      "sha256": "71ecbb66a714b3a32bd8b6dfee23d774d4bec4e8b8d103f18318789df8ff6e74"
+    },
+    {
       "file": "public/assets/prologue-eye.webp",
       "bytes": 35500,
       "sha256": "caf1f74a183417f86dfc59906731faf33e7ff5f114a0d84b77f34337d9cde30d"
@@ -320,6 +330,46 @@
       "file": "public/assets/vo-ashcombe-1.mp3",
       "bytes": 534510,
       "sha256": "60213020eaadf9337274379f584fbd88e043de8f09d82773c3a25d07003e82ad"
+    },
+    {
+      "file": "public/assets/vo-prologue-1.mp3",
+      "bytes": 69006,
+      "sha256": "cb25cd3e0bd6209a1f72ae621db6fae7d1da8dc329da694a3e2437ffcd8a24df"
+    },
+    {
+      "file": "public/assets/vo-prologue-2.mp3",
+      "bytes": 158449,
+      "sha256": "43a3e2ffe8033a694040b814115440be11a0bb47353ca4695cb5dc19e03da216"
+    },
+    {
+      "file": "public/assets/vo-prologue-3.mp3",
+      "bytes": 79037,
+      "sha256": "58577b0a725bfbe3f532f54f53a925a231c37970bf0e236bf4fae6e932487b33"
+    },
+    {
+      "file": "public/assets/vo-prologue-4.mp3",
+      "bytes": 126684,
+      "sha256": "8e4cc7eb84b769d55e991b3f2ae8738c5389c23c25e2041d50849756cfb5a56a"
+    },
+    {
+      "file": "public/assets/vo-prologue-5.mp3",
+      "bytes": 150926,
+      "sha256": "7b2073f49c0f9d0d3d7ffa6ecd9ab998f822aff7415a0bb1ec3872d4b6f51c47"
+    },
+    {
+      "file": "public/assets/vo-prologue-6.mp3",
+      "bytes": 62318,
+      "sha256": "7ecc66b173e2568e12ddd4d98244a96da79e66631191de8d440819a80dc13f9e"
+    },
+    {
+      "file": "public/assets/vo-prologue-7.mp3",
+      "bytes": 118743,
+      "sha256": "09c619c3e95bd7804a999fa5daceab625373ad30f9ad56e49428fe720700d4de"
+    },
+    {
+      "file": "public/assets/vo-prologue-8.mp3",
+      "bytes": 25538,
+      "sha256": "10a224237c9a7246059a6692f4cc4f30375f0bcaf51150f2ed83214e8cd2c71d"
     },
     {
       "file": "public/assets/wood-basecolor.webp",

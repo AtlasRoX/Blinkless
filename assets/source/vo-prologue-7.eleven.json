@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/pFZP5JQG7iQjIQuC4Bku",
+  "text": "[sad, whispers] This is the fear that kept a four-year-old awake. [pause] [chilling, intimate] Now... it is yours.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.25,
+    "similarity_boost": 0.8,
+    "style": 0.6,
+    "use_speaker_boost": true
+  }
+}

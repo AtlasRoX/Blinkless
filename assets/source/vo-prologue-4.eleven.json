@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/pFZP5JQG7iQjIQuC4Bku",
+  "text": "[trembling, whispers] That night, I didn’t sleep. [fearful] I kept my eyes on the dark corner of my room. [sighs, shaky] Waiting.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.25,
+    "similarity_boost": 0.8,
+    "style": 0.6,
+    "use_speaker_boost": true
+  }
+}
