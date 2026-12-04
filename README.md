@@ -253,7 +253,7 @@ Credentials go in a local `.env`, never in the repository.
 
 <div align="center">
 
-**A game by [Team ChronoStrider](https://github.com/AtlasRoX/Blinkless) · Designed by [GhostCache_](https://github.com/AtlasRoX)**
+[![Team ChronoStrider](docs/media/chronostrider-logo.webp)](https://github.com/AtlasRoX/Blinkless) &nbsp; [![GhostCache_](docs/media/ghostcache-logo.webp)](https://github.com/AtlasRoX)
 
 **Made with [Kiro](https://kiro.dev) · [Kiroween 2026](https://kiroween.devpost.com)**
 
