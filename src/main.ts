@@ -72,6 +72,8 @@ let powered=false,hasKey=false,hasOil=false,hasLampKey=false,readNote=false,stag
 let useTapped=false;const TAP_SECONDS=.6;
 let yaw=0,pitch=0,sensitivity=1,stepTime=0,walkTime=0,hold=0,station:Station|null=null,subtitleTimer=0,grace=4,secondIntro=false;
 const START_Z=14.35;
+// Scratch vectors for per-frame work: reused so the frame loop allocates nothing.
+const scratchDelta=new THREE.Vector3(),scratchHand=new THREE.Vector3();
 const player=new THREE.Vector3(0,1.68,START_Z),keys=new Set<string>(),forward=new THREE.Vector3(),right=new THREE.Vector3(),direction=new THREE.Vector3();
 let lastTime=performance.now(),frameMs=16,menuMouse={x:0,y:0},noticeTimeout=0;
 // chapter4: 1 = the Book has been read, 2 = the Sepulchre light is in hand (after the Strepitus).
@@ -340,7 +342,7 @@ function interaction(dt:number){
   for(const s of world.stations){
     if(s.id==='key'&&hasKey)continue;if(s.id==='oil'&&hasOil)continue;if(s.id==='note'&&story&&!(story.beat==='arrival'||story.beat==='approach'))continue;if(s.id==='gate'&&world.gateHinge.rotation.y< -.05)continue;
     if(s.id==='light'&&(!story||AFTER_LIGHT.includes(beat!)))continue;if(s.id==='windlass'&&!story)continue;if(s.id==='lamp'&&beat!=='lowered')continue;if(s.id==='rail'&&beat!=='kneel')continue;if(s.id==='sign'&&beat!=='choice')continue;
-    const delta=s.position.clone().sub(camera.position),d=delta.length();if(d<best&&delta.normalize().dot(direction)>.65){station=s;best=d;}
+    const delta=scratchDelta.copy(s.position).sub(camera.position),d=delta.length();if(d<best&&delta.normalize().dot(direction)>.65){station=s;best=d;}
   }
   show('interaction',!!station);
   if(!station){hold=0;$('reticle').classList.remove('interactive');return;}
@@ -561,7 +563,7 @@ function frame(now:number){
   camera.getWorldDirection(forward);
   const playingView=mode==='playing'||mode==='caught';
   const beam=torch.update(mode==='paused'?0:dt,playingView&&lightOn,elapsed,walking,horror.fear);
-  flashlight.position.copy(camera.position).add(new THREE.Vector3(.27,-.25,-.68).applyQuaternion(camera.quaternion));flashlight.target.position.copy(camera.position).addScaledVector(forward,12);
+  flashlight.position.copy(camera.position).add(scratchHand.set(.27,-.25,-.68).applyQuaternion(camera.quaternion));flashlight.target.position.copy(camera.position).addScaledVector(forward,12);
   // Stable light/shadow counts avoid a shader compilation hitch on the first draw.
   flashlight.intensity=playingView&&lightOn?flashlightPower*beam:0;
   // Allocate a valid depth map even with the torch stowed. An uninitialized
