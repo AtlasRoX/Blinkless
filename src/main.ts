@@ -33,7 +33,7 @@ const updateMenuSound=()=>menuSound.setActive(onTitle&&!telling);
 function tellStory(muted:boolean,fromGesture:boolean){telling=true;updateMenuSound();void playPrologue({muted,fromGesture}).finally(()=>{telling=false;updateMenuSound();});}
 updateMenuSound();
 // The story behind the game, told once on the very first visit; THE STORY on the title replays it.
-if (!prologueSeen()) tellStory(false, false);
+if (!prologueSeen()) tellStory(false, false); else document.documentElement.classList.add('prologue-seen');
 
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const show=(id:string,v:boolean)=>$(id).classList.toggle('hidden',!v);
