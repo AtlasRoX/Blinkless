@@ -8,12 +8,12 @@
 
 A first-person horror game that plays in the browser.
 
-![Three.js](https://img.shields.io/badge/Three.js-0.185.1-black?logo=threedotjs)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-61%20passing-2ea44f)
-![Made with Kiro](https://img.shields.io/badge/Made%20with-Kiro-8a5cf6)
-![Kiroween 2026](https://img.shields.io/badge/Kiroween-2026-f97316)
+[![Three.js](https://img.shields.io/badge/Three.js-0.185.1-black?logo=threedotjs)](https://threejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)](https://vite.dev)
+[![Tests](https://img.shields.io/badge/tests-61%20passing-2ea44f)](#verify-and-deploy)
+[![Made with Kiro](https://img.shields.io/badge/Made%20with-Kiro-8a5cf6)](https://kiro.dev)
+[![Kiroween 2026](https://img.shields.io/badge/Kiroween-2026-f97316)](https://kiroween.devpost.com)
 
 </div>
 
