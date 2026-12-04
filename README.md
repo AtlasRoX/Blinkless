@@ -113,7 +113,7 @@ Open [127.0.0.1:4187](http://127.0.0.1:4187/). All assets and fonts are bundled.
 | `npm test` | Run all regression tests |
 | `npm run check:release` | Credential scan, asset manifest and bundle checks |
 
-![At first light, the gate.](docs/media/all-eyes.jpg)
+![First light through the rose window.](docs/media/dawn.jpg)
 
 ## How it is built
 
@@ -169,12 +169,32 @@ Kiro was used for specs, steering, hooks, the title menu, prologue and credits w
 
 ### Evidence
 
-The screenshots below were taken during development. The bonus credit code `kiroween-20-26` appears on the billing page; all 4 000 credits were spent on the project.
+The screenshots below were taken during development.
 
-<!-- Drop kiro-ide.png and kiro-credits.png into docs/media/ to make these appear -->
-| Kiro IDE during a session | Kiroween bonus credits |
-|:---:|:---:|
-| ![Kiro IDE — specs tree and MCP config open, agent running](docs/media/kiro-ide.png) | ![Kiro billing — kiroween-20-26, 4000/4000 used](docs/media/kiro-credits.png) |
+<table>
+<tr>
+<td align="center" width="50%">
+
+**Kiro IDE — active session**
+
+![Kiro IDE — specs tree and MCP config open, agent running](docs/media/kiro-ide.png)
+
+*`.kiro` specs tree, `mcp.json` open, agent working in the right panel*
+
+</td>
+<td align="center" width="50%">
+
+**Kiroween bonus credits**
+
+![Kiro billing — kiroween-20-26, 4000/4000 used](docs/media/kiro-credits.png)
+
+*Code `kiroween-20-26` · 4 000 / 4 000 credits used over the project*
+
+</td>
+</tr>
+</table>
+
+> **Note:** screenshots are saved in `docs/media/`. If the images above appear broken, the files have not been committed yet.
 
 ## Verify and deploy
 
