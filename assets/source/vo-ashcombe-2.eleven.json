@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb",
+  "text": "[broken, hushed, guilty] I stopped the clocks. It is what one does. It is the only thing in this building I have done rightly.\nThey say she was kneeling. As if she were keeping watch for me.\nI had her photographed. I had the man paint her eyes open on the plate, so that she could go on watching.\nGod forgive me. I wanted something in this house to keep watching.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}

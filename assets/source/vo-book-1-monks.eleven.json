@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/onwK4e9ZLuTAKqWW03F9",
+  "text": "[solemn, chronicle] Orison watched forty winters and did not sleep. While she watched, they did not stir. When she died, her lamp was not let go out.\nOn the night of the flood the lamp drowned and the brothers fled the water. Anselm stayed. He kept the watch till Lauds by one candle in his two hands, and he did not stand, and in the morning he was found upon his knees, alive.\nLet him who keeps the watch kneel, and not rise.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}

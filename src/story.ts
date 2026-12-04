@@ -7,6 +7,7 @@ import type { Cherubs } from './cherubs';
 import { BOOK, CYLINDER_LINES } from './watchbook';
 import { LAMP_DROP } from './world';
 import { BELL, LAST_CYLINDER } from './annex';
+import { CLIPS, SPREAD_CLIPS } from './voiceover';
 
 /**
  * The night at Saint Orison's, chapter by chapter (see STORY.md, section 5).
@@ -126,6 +127,22 @@ const EXAMINE: Record<string, (powered: boolean) => [string, string]> = {
 /** Beats in which the passing bell can still call the parish (Chapter IV, before the vigil). */
 const BELL_BEATS: Beat[] = ['carry', 'lowered', 'relight', 'kneel'];
 
+/** Ellis's own thoughts when the night stalls: vague first, then specific. Never about the statues. */
+export const HINTS: Partial<Record<Beat, readonly [string, string]>> = {
+  approach: ['Grandad is at the rail. Under the red lamp.', 'Walk up the nave to the altar rail.'],
+  sacristy: ['The fuse box. It will be in the sacristy.', 'The sacristy is on the right, toward the altar.'],
+  restored: ['The archive lock released with the power.', 'The archive is on the left, back toward the door.'],
+  return: ['The archive lock released with the power.', 'The archive is on the left, back toward the door.'],
+  matins: ['He kept the keys and the Book on the archive desk.', 'The desk, in the archive. Take the keys, then read the Book.'],
+  hidden: ['“The lamp. Not the gate.”', 'Behind the altar, a candle is still burning.'],
+  carry: ['The red lamp hangs from a windlass on a pillar.', 'The pillar just right of the rail. Hold E to turn it.'],
+  lowered: ['The flame that never went out is in my hand.', 'Oil from the sacristy shelf, if I have none. Then the lantern.'],
+  kneel: ['Rule VI. A watcher kneeling at the rail.', 'Kneel at the rail.'],
+  choice: ['His pen is on the rail.', 'Sign the Book, or leave by the gate.'],
+};
+/** Seconds without progress before each reminder: two thoughts, then the objective again. */
+export const HINT_AT = [60, 120, 180] as const;
+
 export const NOTE_TEXT = [
   'Ellis.',
   'They don’t move while they’re watched, so <s>look at</s> watch them. Watching’s no good in the dark. Keep a light on them.',
@@ -211,6 +228,10 @@ export class Story {
   private pageClock = 0;
   private bellClock = -1;
   private sawLanterns = false;
+  // ---- Guidance ----
+  private stall = 0;
+  private hinted = 0;
+  private beaconClock = 0;
 
   constructor(private world: World, private sound: Soundscape, private horror: HorrorDirector, private angels: Angel[], private ui: StoryUi, private player: THREE.Vector3) {}
 
@@ -230,9 +251,11 @@ export class Story {
     this.world.setLampLife(1);
     this.world.setClock(STOPPED_AT);
     this.horror.holdOpening();
+    this.stopVoice();
+    this.voice?.prefetch(['vo-note']);
     this.sound.score?.compline(true);
     this.ui.chapterMark('I', 'COMPLINE');
-    this.ui.objective('');
+    this.setObjective('');
     this.later(0.7, () => this.ui.card('I', 'Compline', 'Lighten our darkness, we beseech thee, O Lord.'));
   }
 
@@ -242,6 +265,7 @@ export class Story {
    */
   resume(powered: boolean, hasKey: boolean, chapter = 0, oil = false) {
     this.reading = false;
+    this.stopVoice();
     this.resetMatins();
     this.resetChapterFour();
     this.oil = oil;
@@ -259,7 +283,7 @@ export class Story {
       this.world.holdLantern(this.hand ?? null);
       this.tableau(); this.tableauDone = true; this.sawNiche = true;
       this.ui.chapterMark('IV', 'STREPITUS');
-      this.ui.objective('Carry the light to the red lamp. Its windlass is on the nearest pillar.');
+      this.setObjective('Carry the light to the red lamp. Its windlass is on the nearest pillar.');
       this.sound.score?.dark(true);
     } else if (chapter === 3) {
       // Kneeling at the rail as the vigil begins, the chapel relit and its statues still.
@@ -276,14 +300,16 @@ export class Story {
       this.readTheBook = true;
       this.setBeat('hidden');
       this.ui.chapterMark('III', 'MATINS');
-      this.ui.objective('Find the light that was hidden behind the altar.');
+      this.setObjective('Find the light that was hidden behind the altar.');
       this.sound.score?.matins(true);
     } else if (hasKey || powered) {
       this.setBeat(hasKey ? 'matins' : 'return');
+      this.setObjective(hasKey ? 'Read the Book of the Watch in the archive.' : 'Find the keys in the archive.');
       this.ui.chapterMark(hasKey ? 'III' : 'II', hasKey ? 'MATINS' : 'TENEBRAE');
       this.sound.score?.matins(true);
     } else {
       this.setBeat('sacristy');
+      this.setObjective('Restore the power in the sacristy.');
       this.ui.chapterMark('II', 'TENEBRAE');
       this.sound.score?.dark(true);
     }
@@ -305,6 +331,7 @@ export class Story {
     this.setBeat('reading');
     this.ui.note(true);
     this.sound.score?.paper();
+    this.voice?.play(['vo-note']);
     return true;
   }
 
@@ -313,7 +340,7 @@ export class Story {
     this.reading = false;
     this.ui.note(false);
     this.setBeat('read');
-    this.ui.objective('');
+    this.setObjective('');
     window.setTimeout(() => { if (this.beat === 'read') this.ui.subtitle('His eyes are open.', 4.5); }, 900);
   }
 
@@ -334,7 +361,7 @@ export class Story {
   /** The switch cabinet in the sacristy came back on. */
   onPower() {
     this.sound.score?.powerOn(CABINET.x, CABINET.z);
-    if (this.beat === 'sacristy') this.setBeat('restored');
+    if (this.beat === 'sacristy') { this.setBeat('restored'); this.setObjective('Find the keys in the archive.'); }
     this.sound.score?.matins(true);
     window.setTimeout(() => {
       if (this.clockRunning >= 0) return;
@@ -347,7 +374,11 @@ export class Story {
     }, 2600);
   }
 
+  /** Read the open spread aloud, after Ashcombe's cylinder if it is still playing beside the desk. */
+  private readSpread() { this.voice?.play(SPREAD_CLIPS[this.spread], Math.max(0, this.cylinderUntil - this.clock)); }
+
   private resetMatins() {
+    this.cylinderUntil = 0;
     this.bookOpen = this.readTheBook = this.countBroken = this.emptyRail = this.sawHimAtGate = false;
     this.spread = 0;
     this.timers.forEach((t) => clearTimeout(t)); this.timers = [];
@@ -362,6 +393,7 @@ export class Story {
     this.bookOpen = true;
     this.ui.book(true, this.spread);
     this.sound.score?.pageTurn();
+    this.readSpread();
     this.later(0.4, () => { if (this.bookOpen) this.reading = true; });
     if (BOOK[this.spread].reversal) this.reversal();
   }
@@ -375,6 +407,7 @@ export class Story {
     this.spread = next;
     this.ui.book(true, this.spread);
     this.sound.score?.pageTurn();
+    this.readSpread();
     if (BOOK[this.spread].reversal) this.reversal();
   }
 
@@ -384,7 +417,7 @@ export class Story {
     this.ui.book(false, this.spread);
     if (this.readTheBook && this.beat === 'matins') {
       this.setBeat('hidden');
-      this.ui.objective('Find the light that was hidden behind the altar.');
+      this.setObjective('Find the light that was hidden behind the altar.');
       // Nobody can see the rail or the gate from in here.
       this.world.placeAmbrose('gate');
     }
@@ -407,14 +440,17 @@ export class Story {
   /** The keys came off the desk. */
   onKeys() {
     this.sound.score?.keys();
+    this.stall = 0; this.hinted = 0;
     this.ui.subtitle('Two keys on one ring. The small one is stamped with a lamp.', 5);
-    if (!this.readTheBook) this.ui.objective('Read the Book of the Watch.');
+    if (!this.readTheBook) this.setObjective('Read the Book of the Watch.');
   }
 
   private playCylinder() {
     const at = this.world.PHONOGRAPH_POSITION;
     const first = this.sound.score?.phonograph(at.x, at.y, at.z) ?? -1;
     if (first < 0) return;
+    // About 41 seconds of speech: the Book waits for him rather than talking over him.
+    this.cylinderUntil = this.clock + first + 41;
     // Captions, timed by each line's share of about 41 seconds of speech.
     const total = CYLINDER_LINES.reduce((n, line) => n + line.length, 0);
     let t = first;
@@ -429,9 +465,10 @@ export class Story {
   /** The lamp oil from the sacristy shelf. */
   onOil() {
     this.oil = true;
+    this.stall = 0; this.hinted = 0;
     this.sound.score?.oilPickup();
     this.ui.subtitle('A tin of lamp oil. Half full.', 3.5);
-    if (this.beat === 'lowered') this.ui.objective('Light the lamp from the lantern.');
+    if (this.beat === 'lowered') this.setObjective('Light the lamp from the lantern.');
   }
 
   // ---- The watch-house, the crypt and the tower -----------------------------------------
@@ -450,6 +487,7 @@ export class Story {
     this.page = 'letter'; this.pageClock = 0;
     this.sound.score?.paper();
     this.ui.page(WAKELIN_LETTER, 'PUT THE LETTER DOWN');
+    this.voice?.play(['vo-wakelin-letter']);
   }
 
   closePage() {
@@ -509,6 +547,7 @@ export class Story {
     this.setBeat('strepitus');
     this.carrying = true; this.flinch = true; this.tableauDone = false;
     this.world.holdLantern(this.hand ?? null);
+    this.stopVoice();
     this.sound.score?.strepitus();
     this.sound.hush(6);
     // The supply trips, and Ashcombe's clock stops again where it stands.
@@ -550,7 +589,7 @@ export class Story {
       this.sound.score?.windlass(false, WINDLASS.x, WINDLASS.y, WINDLASS.z);
       this.setBeat('lowered');
       this.ui.subtitle('The lamp is down. Its glass is cold.', 4);
-      this.ui.objective(this.oil ? 'Light the lamp from the lantern.' : 'The lamp is dry. Bring the oil from the sacristy.');
+      this.setObjective(this.oil ? 'Light the lamp from the lantern.' : 'The lamp is dry. Bring the oil from the sacristy.');
     }
   }
 
@@ -564,7 +603,7 @@ export class Story {
     this.sound.score?.lampLight(LAMP.x, LAMP.y - LAMP_DROP, LAMP.z);
     this.world.setLampLife(1); this.world.setLampLit(true);
     this.relight = 0;
-    this.ui.objective('');
+    this.setObjective('');
     // Rule VI, half kept: the Carved and the cherubs stop where they stand.
     for (const angel of this.angels) { angel.active = false; angel.path = []; }
     if (this.cherubs) this.cherubs.frozen = true;
@@ -584,10 +623,11 @@ export class Story {
 
   private beginVigil() {
     this.setBeat('vigil'); this.vigilClock = 0;
+    this.stopVoice();
     this.world.setDawn(0);
     this.ui.card('V', 'Lauds', 'Keep watch until first light.');
     this.ui.chapterMark('V', 'LAUDS');
-    this.ui.objective('Keep watch until first light.');
+    this.setObjective('Keep watch until first light.');
     this.sound.score?.vigil(true);
     this.host?.beginVigil();
     this.later(3, () => { if (this.beat === 'vigil') this.ui.subtitle('“Let him who keeps the watch kneel, and not rise.”', 5); });
@@ -602,7 +642,7 @@ export class Story {
     for (const angel of this.angels) { angel.active = false; angel.path = []; }
     if (this.cherubs) this.cherubs.frozen = true;
     this.sound.score?.lauds();
-    this.ui.objective('');
+    this.setObjective('');
     this.ui.subtitle('“They wake at Compline and sleep at Lauds.”', 5);
     if (this.bellRung) {
       this.world.annex.standAtGate(true);
@@ -627,14 +667,14 @@ export class Story {
     this.wantsBook = false;
     if (this.beat !== 'dawn') return;
     this.setBeat('choice');
-    this.ui.objective('Sign the Book of the Watch, or leave by the gate.');
+    this.setObjective('Sign the Book of the Watch, or leave by the gate.');
   }
 
   /** Signing the Book (ending A). Returns true when it ends the night. */
   sign() {
     if (this.beat !== 'choice') return false;
     this.setBeat('kept');
-    this.ui.objective('');
+    this.setObjective('');
     this.sound.score?.pen();
     return true;
   }
@@ -647,6 +687,7 @@ export class Story {
     if (this.cherubs) this.cherubs.frozen = false;
     this.sound.score?.reveal();
     this.ui.subtitle('You stood. Nothing keeps its place now.', 5);
+    this.setObjective('Stay alive until first light.');
   }
 
   update(dt: number) {
@@ -659,7 +700,7 @@ export class Story {
     if (this.beat === 'arrival' || this.beat === 'approach') {
       if (this.slamClock < 0 && (this.clock >= this.slamAt || this.player.z < 12.2)) this.slam();
       if (!this.calledOut && toHim < 10) { this.calledOut = true; this.ui.subtitle('Grandad?', 3); this.setBeat('approach'); }
-      if (!this.nearHim && toHim < 2.9) { this.nearHim = true; this.ui.objective('Read the note in his hand.'); }
+      if (!this.nearHim && toHim < 2.9) { this.nearHim = true; this.setObjective('Read the note in his hand.'); }
     }
     if (this.beat === 'reading' && !this.reading && this.beatClock > 0.38) {
       // The page now fills the view: the room is unobserved.
@@ -672,7 +713,8 @@ export class Story {
         this.world.moon.shadow.needsUpdate = true;
       }
     }
-    if (this.beat === 'read' && (this.beatClock > (this.sawChange ? 3.2 : 9))) {
+    // The lamp waits for Grandad's voice to finish the note (at most 30 s after it is put down).
+    if (this.beat === 'read' && this.beatClock > (this.sawChange ? 3.2 : 9) && (!this.voice?.speaking || this.beatClock > 30)) {
       this.setBeat('gutter');
       this.sound.score?.lampGutter(LAMP.x, LAMP.y, LAMP.z, 2.9);
     }
@@ -701,7 +743,7 @@ export class Story {
         this.setBeat('sacristy');
         this.ui.card('II', 'Tenebrae', 'The candles go out from the altar to the door.');
         this.ui.chapterMark('II', 'TENEBRAE');
-        this.ui.objective('Restore the power in the sacristy.');
+        this.setObjective('Restore the power in the sacristy.');
       }
     }
     // Chapter II: leaving the sacristy with the lights back on.
@@ -728,6 +770,29 @@ export class Story {
       if (!this.sawHimAtGate && Math.hypot(this.player.x - 0.62, this.player.z - 14.8) < 9) { this.sawHimAtGate = true; this.ui.subtitle('He is kneeling at the gate. Facing out.', 5); }
       if (!this.nearLight && Math.hypot(this.player.x - SEPULCHRE_STAND.x, this.player.z - SEPULCHRE_STAND.z) < 2.6) { this.nearLight = true; this.ui.subtitle('Behind the altar, a candle is still burning.', 4.5); }
     }
+    // Ellis's own thoughts when the night stalls (never while a page holds the eye).
+    const hints = HINTS[this.beat];
+    if (hints && !this.bookOpen && !this.page) {
+      this.stall += dt;
+      if (this.hinted < HINT_AT.length && this.stall > HINT_AT[this.hinted]) {
+        if (this.hinted < 2) this.ui.subtitle(hints[this.hinted], 6);
+        else if (this.objectiveText) this.ui.objective(this.objectiveText);
+        this.hinted++;
+      }
+    }
+    // Now and then a small sound at the goal, while the player is far from it.
+    const beacon = this.beat === 'sacristy' ? CABINET : this.beat === 'hidden' ? SEPULCHRE_STAND : null;
+    if (beacon) {
+      this.beaconClock -= dt;
+      if (this.beaconClock <= 0 && Math.hypot(this.player.x - beacon.x, this.player.z - beacon.z) > 4) {
+        this.beaconClock = 7;
+        if (this.beat === 'sacristy') this.sound.noiseHit(.07, 3400, .1, beacon.x, beacon.z);
+        else this.sound.noiseHit(.14, 900, .08, beacon.x, beacon.z);
+      }
+    }
+    // At first light the Book appears on the rail only while unwatched: nudge a player who stares.
+    if (this.beat === 'dawn' && this.beatClock > 12 && this.beatClock - dt <= 12) this.ui.subtitle('Close your eyes. Just for a moment.', 4);
+    this.voiceCaption();
     // A found page covers the view once it is up: the room goes unwatched.
     if (this.page) { this.pageClock += dt; if (this.pageClock > .38) this.reading = true; }
     // The passing bell: nine tolls, three by three, then the village wakes below the hill.
@@ -753,7 +818,7 @@ export class Story {
       }
       if (this.beatClock > 4.2) {
         this.setBeat('carry');
-        this.ui.objective('Carry the light to the red lamp. Its windlass is on the nearest pillar.');
+        this.setObjective('Carry the light to the red lamp. Its windlass is on the nearest pillar.');
         this.sound.score?.dark(true);
       }
     }
@@ -794,13 +859,39 @@ export class Story {
       if (t > 8.5 && t - dt <= 8.5) this.ui.subtitle('They have stopped where they stand.', 5);
       if (t > RELIGHT_SECONDS + 3) {
         this.setBeat('kneel');
-        this.ui.objective('Kneel at the rail.');
+        this.setObjective('Kneel at the rail.');
         this.ui.subtitle('Rule VI: “While it burns before a watcher kneeling at the rail, they keep their places.”', 7);
       }
     }
   }
 
-  private setBeat(beat: Beat) { this.beat = beat; this.beatClock = 0; }
+  private setBeat(beat: Beat) { this.beat = beat; this.beatClock = 0; this.stall = 0; this.hinted = 0; }
+
+  /** The current objective, kept so a stalled player can be reminded of it. */
+  objectiveText = '';
+  private setObjective(text: string) { this.objectiveText = text; this.ui.objective(text); }
+
+  /** The reading voice, when the score exists. */
+  private get voice() { return this.sound.score?.voice; }
+  private captioned = '';
+  /** When Ashcombe's archive cylinder stops speaking (story clock). */
+  private cylinderUntil = 0;
+  /** Silence the reading voice (the run ended, or something louder happened). */
+  stopVoice() { this.voice?.stop(); this.captioned = ''; }
+
+  /** Caption a clip once no page, book or note is in front of the eyes. */
+  private voiceCaption() {
+    const current = this.voice?.current;
+    if (!current || current.id === this.captioned || this.page || this.bookOpen || this.beat === 'reading') return;
+    const clip = CLIPS.find((c) => c.id === current.id);
+    if (!clip) return;
+    this.captioned = current.id;
+    const remaining = current.duration - current.elapsed;
+    if (remaining < 0.5) return;
+    const text = clip.text.replace(/\s+/g, ' ');
+    const first = text.match(/^.*?[.!?…](?=\s|$)/)?.[0] ?? text;
+    this.ui.subtitle(text.length > 140 ? `${first}…` : text, remaining);
+  }
 
   private tickClock(dt: number) {
     if (this.clockRunning < 0) return;

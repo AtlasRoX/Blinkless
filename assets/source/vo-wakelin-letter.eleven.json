@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/onwK4e9ZLuTAKqWW03F9",
+  "text": "[elderly monk, grave, low, by candlelight] To whoso keepeth the watch after us.\nWe give them back to the hill tonight, and leave this with them, that you may know what we knew and durst not write in the Book.\nOne watcher may hold them while the lamp holdeth. When one cannot hold them, let every eye in the parish come.\nRing the passing bell, as for one that dieth. The parish will come for the bell. They have always come for the bell.\nLet them stand about the door with their lights and look upon the stone, every one, until it be day. The eldest heed nothing but the eye.\n— R. Wakelin, last prior of this house. The year of our Lord, fifteen hundred and thirty-nine.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}

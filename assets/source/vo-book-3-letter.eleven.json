@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/pqHfZKP75CvOlQylNhV4",
+  "text": "[old Englishman, ashamed, gentle, near tears] Ellis,\nMy father kept this from me until he couldn’t, and I swore I’d do better, and I didn’t.\nFifty-one years I’ve knelt at that rail. I missed every birthday you ever had. I’m not asking you to forgive that.\nI’m asking for one night. Keep the lamp lit till it’s light. After that it’s your choice. It was always going to be your choice. Mine was made for me, and I won’t do that to you.\nIf you go, go at dawn, lock the gate behind you, and don’t come back. If you stay: the oil’s in the sacristy, the matches don’t work, and the light’s behind the altar. Kneel when your knees go. They always go.\n— Grandad",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}

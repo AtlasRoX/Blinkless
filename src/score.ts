@@ -20,6 +20,7 @@
  */
 
 import { decode } from './recordings';
+import { VoiceOver } from './voiceover';
 
 export type ScoreBus = {
   ctx: AudioContext;
@@ -31,7 +32,7 @@ export type ScoreBus = {
   route(gain: GainNode, x?: number, z?: number, y?: number): () => void;
 };
 
-export const AUDIO_FILES = ['music-compline', 'music-tenebrae', 'music-dark', 'music-reveal', 'music-matins', 'music-light', 'music-vigil', 'music-lauds', 'fx-gate-slam', 'fx-thunder-near', 'fx-lamp-gutter', 'fx-power-on', 'fx-clock-start', 'fx-clock-tick', 'fx-clock-chime', 'fx-oil-pickup', 'fx-phonograph-start', 'fx-page-turn', 'fx-keys', 'fx-strepitus', 'fx-windlass', 'fx-lamp-light', 'fx-dawn-birds', 'fx-pen', 'vo-ashcombe-1', 'fx-passing-bell', 'fx-crypt', 'fx-crowd'] as const;
+export const AUDIO_FILES = ['music-compline', 'music-tenebrae', 'music-dark', 'music-reveal', 'music-matins', 'music-light', 'music-vigil', 'music-lauds', 'fx-gate-slam', 'fx-thunder-near', 'fx-lamp-gutter', 'fx-power-on', 'fx-clock-start', 'fx-clock-tick', 'fx-clock-chime', 'fx-oil-pickup', 'fx-phonograph-start', 'fx-page-turn', 'fx-keys', 'fx-strepitus', 'fx-windlass', 'fx-lamp-light', 'fx-dawn-birds', 'fx-pen', 'vo-ashcombe-1', 'vo-ashcombe-2', 'fx-passing-bell', 'fx-crypt', 'fx-crowd'] as const;
 type AudioName = (typeof AUDIO_FILES)[number];
 /** The looping beds that each have a recording, by the recording's name. */
 const BED_OF: Partial<Record<AudioName, 'compline' | 'dark' | 'matins' | 'vigil'>> = { 'music-compline': 'compline', 'music-dark': 'dark', 'music-matins': 'matins', 'music-vigil': 'vigil' };
@@ -77,6 +78,8 @@ export class Score {
   private nextPhrase = 0;
   private nextOrgan = 0;
   private organWave: PeriodicWave;
+  /** The reading voice for the note, the Book and the letters. */
+  readonly voice: VoiceOver;
   private rng = (() => { let s = 1889; return () => ((s = (Math.imul(s, 1664525) + 1013904223) | 0) >>> 0) / 4294967296; })();
 
   constructor(private bus: ScoreBus) {
@@ -92,6 +95,7 @@ export class Score {
     this.wall.connect(bus.master);
     this.wall.connect(this.send);
     this.send.connect(bus.reverb);
+    this.voice = new VoiceOver(c, bus.master, this.music);
     // Organ pipe: strong fundamental, soft octave and twelfth, a breath of the fourth harmonic.
     this.organWave = c.createPeriodicWave(new Float32Array([0, 1, 0.42, 0.24, 0.1, 0.05]), new Float32Array(6));
     void this.load();
@@ -160,7 +164,7 @@ export class Score {
   // ---- instruments ---------------------------------------------------------------
 
   /** One choir voice: detuned saws through three vowel formants, with late vibrato and breath. */
-  private voice(midi: number, start: number, length: number, level: number, vowel: Vowel, glideFrom?: number) {
+  private choirVoice(midi: number, start: number, length: number, level: number, vowel: Vowel, glideFrom?: number) {
     const c = this.bus.ctx, f = mtof(midi), out = c.createGain();
     const [f1, f2, f3] = FORMANTS[vowel].map((v) => v * (midi > 60 ? 1.12 : 1));
     const filters = [[f1, 7, 1], [f2, 9, 0.45], [f3, 12, 0.22]].map(([freq, q, g]) => {
@@ -322,7 +326,7 @@ export class Score {
       o.stop(t + darkAt + 0.05);
     }
     // High choir enters halfway, a minor second apart.
-    for (const midi of [74, 75]) this.voice(midi, t + darkAt * 0.45, darkAt * 0.55, 0.018, 'ah');
+    for (const midi of [74, 75]) this.choirVoice(midi, t + darkAt * 0.45, darkAt * 0.55, 0.018, 'ah');
     // Pizzicato ticks: a heart slowing, then racing.
     let at = 0.35;
     while (at < darkAt - 0.3) {
@@ -399,13 +403,13 @@ export class Score {
     if (compline?.synth) {
       if (t >= this.nextChord - 0.1) {
         const notes = CHORDS[this.chord++ % CHORDS.length], start = Math.max(t, this.nextChord), length = 11;
-        notes.forEach((midi, i) => this.voice(midi, start + i * 0.18, length, 0.012, i === 1 ? 'oh' : 'oo'));
+        notes.forEach((midi, i) => this.choirVoice(midi, start + i * 0.18, length, 0.012, i === 1 ? 'oh' : 'oo'));
         this.nextChord = start + 9;
       }
       if (t >= this.nextPhrase - 0.1) {
         const line = CHANT[this.phrase++ % CHANT.length];
         let at = Math.max(t, this.nextPhrase), previous: number | undefined;
-        for (const [midi, length] of line) { this.voice(midi, at, length + 0.25, 0.02, 'ah', previous); previous = midi; at += length; }
+        for (const [midi, length] of line) { this.choirVoice(midi, at, length + 0.25, 0.02, 'ah', previous); previous = midi; at += length; }
         this.nextPhrase = at + 7 + this.rng() * 5;
       }
     }
@@ -462,7 +466,7 @@ export class Score {
     this.wall.frequency.setTargetAtTime(3200, this.t, 1.5);
     if (this.file('music-light', 0.75, false)) return;
     const t = this.t;
-    [50, 57, 62, 66, 69].forEach((midi, i) => this.voice(midi, t + i * 0.35, 9, 0.016, i % 2 ? 'oh' : 'ah'));
+    [50, 57, 62, 66, 69].forEach((midi, i) => this.choirVoice(midi, t + i * 0.35, 9, 0.016, i % 2 ? 'oh' : 'ah'));
     this.organ(38, t, 10, 0.03);
   }
 
@@ -504,7 +508,7 @@ export class Score {
     this.wall.frequency.setTargetAtTime(4200, this.t, 2);
     if (this.file('music-lauds', 0.8, false)) return;
     const t = this.t;
-    [50, 57, 62, 66, 69, 74].forEach((midi, i) => this.voice(midi, t + i * 0.4, 11, 0.016, i % 2 ? 'oh' : 'ah'));
+    [50, 57, 62, 66, 69, 74].forEach((midi, i) => this.choirVoice(midi, t + i * 0.4, 11, 0.016, i % 2 ? 'oh' : 'ah'));
     this.organ(38, t, 12, 0.03);
   }
 
@@ -666,6 +670,8 @@ export class Score {
     this.file('fx-phonograph-start', 0.35, false, { at: [x, y, z], delay: 2.3, rate: .8, lowpass: 2400 });
     const t = this.t;
     for (let i = 0; i < 26; i++) this.noiseBurst(t + 2 + i * .8, .9, 'bandpass', 900 + this.rng() * 900, 1.2, .05, this.bus.master);
+    // The worn voice itself, from the horn (scripts/wax-cylinder.mjs ages it).
+    this.file('vo-ashcombe-2', 1, false, { at: [x, y, z], delay: 2.4 });
     return 2.4;
   }
 

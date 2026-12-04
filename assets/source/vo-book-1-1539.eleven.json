@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/onwK4e9ZLuTAKqWW03F9",
+  "text": "[weary, resolute] The King’s men will have the lamp and the plate and the lead off the roof, and we cannot keep the watch without a house. Tonight we give them back to the hill, where no eye is needed. The eldest heed nothing but the eye; God send none ever need to watch them. Forgive us that we could not finish it.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}

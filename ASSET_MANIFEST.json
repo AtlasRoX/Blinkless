@@ -1,5 +1,5 @@
 {
-  "runtimeBytes": 39868220,
+  "runtimeBytes": 45352190,
   "runtime": [
     {
       "file": "public/assets/ambrose.glb",
@@ -332,6 +332,66 @@
       "sha256": "60213020eaadf9337274379f584fbd88e043de8f09d82773c3a25d07003e82ad"
     },
     {
+      "file": "public/assets/vo-ashcombe-2.mp3",
+      "bytes": 324172,
+      "sha256": "41f2b21c9e01bf15df561b7a4897ff630b577f6f284ab91d4538b9a480cb712e"
+    },
+    {
+      "file": "public/assets/vo-book-0-frontis.mp3",
+      "bytes": 195647,
+      "sha256": "a0e9fbed78ed4f8769a64efe2afe8106fdeba4c32a7314f8c7b9d502c62158e0"
+    },
+    {
+      "file": "public/assets/vo-book-0-rules.mp3",
+      "bytes": 646207,
+      "sha256": "ce94f8efcac8eec040db0c7533559807bd9b5a733eaf6980b1a055d19ea7c7d1"
+    },
+    {
+      "file": "public/assets/vo-book-1-1539.mp3",
+      "bytes": 372444,
+      "sha256": "d0ae6b2ec6e604dda94a2102e29295a5c1fdaf1eabbba4b7b38d6a6a9f5bb3c7"
+    },
+    {
+      "file": "public/assets/vo-book-1-1887.mp3",
+      "bytes": 182691,
+      "sha256": "1e02481d8abf39ee1ba6dee4bcd558df5c49520e281413d847872a5aaae5cccb"
+    },
+    {
+      "file": "public/assets/vo-book-1-monks.mp3",
+      "bytes": 578498,
+      "sha256": "6606f4ef780ef27ed1e0cbec7bb3825286a8f61fb33a4b7b18f6f839717bc229"
+    },
+    {
+      "file": "public/assets/vo-book-2-1889.mp3",
+      "bytes": 100771,
+      "sha256": "ef7491d53681a2204b06d1f5b3fcbff6df7817c81a16d33277da1b4e1f782aa6"
+    },
+    {
+      "file": "public/assets/vo-book-2-ambrose.mp3",
+      "bytes": 422181,
+      "sha256": "e04c5a6eaa8a8a47ca8cfab0b0ad2f8e4cc7532545583044d126caad344ed1e7"
+    },
+    {
+      "file": "public/assets/vo-book-2-hale.mp3",
+      "bytes": 522074,
+      "sha256": "6a2a6e67a4cae55204ac21ea35c3988bad6d788b6262623c9f55e130af24ef63"
+    },
+    {
+      "file": "public/assets/vo-book-3-letter.mp3",
+      "bytes": 843484,
+      "sha256": "41d4d735df1d4c1dbacbb15db2db6d52eda6e29d7498a7258e1e32cf9b86978b"
+    },
+    {
+      "file": "public/assets/vo-book-3-plea.mp3",
+      "bytes": 130446,
+      "sha256": "6577063ccc5ffe6e554ba779c12139a114f6028c579109afeb4e4b079dd055bf"
+    },
+    {
+      "file": "public/assets/vo-note.mp3",
+      "bytes": 365757,
+      "sha256": "529cae09b1c4b1b77868a9880bbdce13c7b109fb33ca60ae9f0599541c81fe2e"
+    },
+    {
       "file": "public/assets/vo-prologue-1.mp3",
       "bytes": 69006,
       "sha256": "cb25cd3e0bd6209a1f72ae621db6fae7d1da8dc329da694a3e2437ffcd8a24df"
@@ -370,6 +430,11 @@
       "file": "public/assets/vo-prologue-8.mp3",
       "bytes": 25538,
       "sha256": "10a224237c9a7246059a6692f4cc4f30375f0bcaf51150f2ed83214e8cd2c71d"
+    },
+    {
+      "file": "public/assets/vo-wakelin-letter.mp3",
+      "bytes": 799598,
+      "sha256": "59c4a369c8d4a9f2379b8e77dd2842420761988b6c168c4322ed001736bd7875"
     },
     {
       "file": "public/assets/wood-basecolor.webp",

@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb",
+  "text": "[shaken, quiet] The charge at the north face opened a chamber. Four figures. This book. Seventeen of my men did not come home. God help me, I have read it.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}

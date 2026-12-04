@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/onwK4e9ZLuTAKqWW03F9",
+  "text": "[reverent, slow] Liber Vigiliarum\nAnte collem erant.\nThey were before the hill.\nSome say these be the Watchers that fell, who sleep not; and that their punishment is to be watched.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}

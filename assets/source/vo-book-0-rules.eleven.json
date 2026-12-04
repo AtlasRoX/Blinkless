@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb",
+  "text": "[precise, formal, Victorian] Rules of the Watch of Saint Orison\nThey stir only when no living eye holds them in the light.\nAn eye in the dark sees nothing. A light with no eye holds nothing.\nStill water will serve the watcher as an eye.\nLet none come within an arm’s length. At that distance the watch avails nothing.\nThey wake at Compline and sleep at Lauds.\nThe red lamp shall never go out. While it burns before a watcher kneeling at the rail, they keep their places.\nThe gate is not to be opened between Compline and Lauds. They follow whoever goes out.\nCount the little mourners once. Never twice.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}

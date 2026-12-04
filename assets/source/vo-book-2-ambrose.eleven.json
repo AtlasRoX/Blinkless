@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/pqHfZKP75CvOlQylNhV4",
+  "text": "[old Englishman, dry, tired, flat] Dad died at the rail tonight. Didn’t move him till Lauds. The dead keep the watch too, a little while.\nPower off across half the county. Didn’t need it. Twelve years’ practice.\nWrote to Ellis again. No answer. Can’t blame anyone for that.\nHands bad. Wrote to Ellis. Told the truth this time, nearly.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}

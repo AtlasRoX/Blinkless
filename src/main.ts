@@ -25,6 +25,8 @@ import { makeLightPool,type LightPool } from './lightpool';
 import { addLod,updateLods,lodReady,lodStats } from './lod';
 import { playPrologue, prologueSeen } from './prologue';
 import { MenuAmbience } from './menu-ambience';
+import { makeGuide,guideStation,type Guide } from './guide';
+import { makeWayfinding,wayStation,RECALL_MAX,RECALL_REST,type Wayfinding } from './wayfinding';
 const MENU_FOV=56,PLAY_FOV=64;const menuCam={x:0,y:0};
 startMenuDread();
 // The title's own sound, silent while the story is told or the game is played.
@@ -64,9 +66,13 @@ flashlight.shadow.autoUpdate=false;
 const fill=new THREE.PointLight(0xafc2c9,.7,4,2);scene.add(fill);
 const sound=new Soundscape(),horror=new HorrorDirector();
 const snuffed=new Set<number>();let torchDrawn=false,walking=false;
-let world:Awaited<ReturnType<typeof makeWorld>>|undefined,angels:Angel[]=[],cherubs:Cherubs|undefined,story:Story|undefined,ready=false;
+let world:Awaited<ReturnType<typeof makeWorld>>|undefined,angels:Angel[]=[],cherubs:Cherubs|undefined,story:Story|undefined,guide:Guide|undefined,way:Wayfinding|undefined,ready=false;
+/** Remembering the way (hold Q): the lids are shut on purpose. */
+let recalling=false,recallTime=0,recallRest=0;
 type Mode='menu'|'playing'|'paused'|'caught'|'dead'|'won'|'cinematic';let mode:Mode='menu';let caughtTime=0;
 let powered=false,hasKey=false,hasOil=false,hasLampKey=false,readNote=false,stage=0,elapsed=0,blinkCount=0,eye=1,blinkTime=0,blinkCooldown=0,autoBlink=true,lightOn=true,quality=true;
+/** AUTO trades pixels for frame rate; HIGH always draws at full resolution; PERFORMANCE drops the extras. Saved between visits. */
+type QualityMode='auto'|'high'|'performance';let qualityMode:QualityMode='auto';
 // useTapped: E (or a click) went down since the last interaction frame. TAP_SECONDS: the
 // longest action a tap completes on its own; anything longer is a deliberate hold.
 let useTapped=false;const TAP_SECONDS=.6;
@@ -92,7 +98,7 @@ const ui:StoryUi={
     const card=$('chapter-card');card.classList.remove('show');void card.offsetWidth;card.classList.add('show');
     clearTimeout(cardTimeout);cardTimeout=window.setTimeout(()=>card.classList.remove('show'),seconds*1000);
   },
-  objective(text){$('objective').textContent=text;},
+  objective(text){$('objective').textContent=text;showObjective(8);},
   subtitle:(text,seconds=5)=>subtitle(text,seconds),
   note(open){
     const view=$('note-view');
@@ -140,11 +146,11 @@ let resScale=1,frameEma=16.7,resCooldown=3;
 const pixelRatio=()=>Math.min(devicePixelRatio,quality?1.35:.85)*resScale;
 let slowAtFloor=0;
 function adaptResolution(rawMs:number,dt:number){
-  if(mode!=='playing'||(import.meta.env.DEV&&(window as any).__lockRes))return;
+  if(mode!=='playing'||qualityMode==='high'||(import.meta.env.DEV&&(window as any).__lockRes))return;
   // A single long frame (a hitch) counts, but only so much.
   frameEma+=(Math.min(rawMs,100)-frameEma)*.05;resCooldown-=dt;if(resCooldown>0)return;
   // Still too slow at the lowest resolution: the expensive extras go too, once.
-  if(resScale<=.5&&frameEma>26&&quality){slowAtFloor+=dt;if(slowAtFloor>3){slowAtFloor=0;toggleQuality();notice('Switched to PERFORMANCE rendering to keep the frame rate up. Change it in the pause menu.');resCooldown=4;return;}}
+  if(resScale<=.5&&frameEma>26&&quality){slowAtFloor+=dt;if(slowAtFloor>3){slowAtFloor=0;setQuality('performance');notice('Switched to PERFORMANCE rendering to keep the frame rate up. Change it in the pause menu.');resCooldown=4;return;}}
   // GPU time follows the pixel count (the square of the scale): aim straight for about
   // 15 ms, in steps of a twentieth, and only outside a dead band so it never hunts.
   if(frameEma<=19&&(frameEma>=13||resScale>=1))return;
@@ -164,13 +170,13 @@ function standUp(){kneelTime=-1;standHold=0;player.set(KNEEL_EYE.x,1.68,KNEEL_EY
 /** One of the Veiled reached arm's length before first light. */
 function caughtByVeiled(i:number){
   const figure=world!.veiledFigures[i];camera.lookAt(figure.position.x,1.45,figure.position.z);
-  deathNote={title:'It was within reach.',copy:'Watching could not save you then.<br><i>Let none come within an arm’s length.</i>'};
+  story?.stopVoice();deathNote={title:'It was within reach.',copy:'Watching could not save you then.<br><i>Let none come within an arm’s length.</i>'};
   caughtTime=1.15;setMode('caught');sound.death();$('damage').style.opacity='.55';
 }
 const timeInChapel=()=>`${Math.floor(elapsed/60)}:${String(Math.floor(elapsed%60)).padStart(2,'0')} IN THE CHAPEL · ${blinkCount} BLINKS`;
 /** The night is over: its ending card. Beginning again starts a fresh night. */
 function ending(label:string,title:string,copy:string){
-  setMode('won');if(document.pointerLockElement)document.exitPointerLock();
+  story?.stopVoice();setMode('won');if(document.pointerLockElement)document.exitPointerLock();
   $('ending-label').textContent=label;$('ending-title').textContent=title;$('ending-copy').innerHTML=copy;$('stats').textContent=timeInChapel();
   $('retry').innerHTML='BEGIN THE NIGHT AGAIN <span>↗</span>';
 }
@@ -236,6 +242,9 @@ function cinematic(dt:number){
   }
 }
 function notice(text:string){$('notice').textContent=text;$('notice').style.opacity='1';clearTimeout(noticeTimeout);noticeTimeout=window.setTimeout(()=>$('notice').style.opacity='0',4000);}
+let objectiveTimer=0;
+/** The objective shows in full, then dims; Tab or a reminder brings it back. */
+function showObjective(seconds:number){objectiveTimer=seconds;$('objective').style.opacity='1';}
 function subtitle(text:string,duration=6){$('subtitle').textContent=text;$('subtitle').style.opacity='1';subtitleTimer=duration;}
 function setMode(next:Mode){mode=next;onTitle=next==='menu';updateMenuSound();show('menu',next==='menu');show('hud',next==='playing');$('fade').classList.toggle('on',false);show('pause',next==='paused');show('ending',next==='dead'||next==='won');keys.clear();hold=0;useTapped=false;}
 function reset(resumeCheckpoint=false){
@@ -251,20 +260,20 @@ function reset(resumeCheckpoint=false){
   kneelTime=-1;standHold=0;flinching=false;sequence='';vigil?.stop();$('book-view').classList.remove('signing');if(world)world.sepulchre.lantern.visible=true;if(!resumeCheckpoint)story?.resetChapterFour();
   angels.forEach(a=>a.reset());cherubs?.reset();if(powered)angels[0].active=true;if(hasKey)angels[1].active=true;
   if(world){world.stations.find(s=>s.id==='key')!.object.visible=!hasKey;world.stations.find(s=>s.id==='oil')!.object.visible=!hasOil;world.stations.find(s=>s.id==='gate')!.object.position.y=0;world.moon.shadow.needsUpdate=true;}
-  $('objective').textContent=objectives[stage];$('blink').classList.remove('closed');$('damage').style.opacity='0';
+  if(!story)$('objective').textContent=objectives[stage];$('blink').classList.remove('closed');$('damage').style.opacity='0';
   $('note-view').classList.remove('open');$('note-view').classList.add('hidden');$('chapter-card').classList.remove('show');
 }
 async function lock(){
   try{await canvas.requestPointerLock();}catch{notice('Click the scene to capture your mouse. Escape releases it.');}
 }
-function start(resumeCheckpoint=false){if(!ready)return;if(!resumeCheckpoint)clearCheckpoint();reset(resumeCheckpoint);setMode('playing');sound.start();void lock();
+function start(resumeCheckpoint=false){if(!ready)return;story?.stopVoice();way?.reset();recalling=false;recallRest=0;if(!resumeCheckpoint)clearCheckpoint();reset(resumeCheckpoint);setMode('playing');sound.start();void lock();
   if(!story)subtitle('The chapel remembers you.',6);else if(resumeCheckpoint){story.resume(powered,hasKey,checkpoint.chapter4,hasOil);subtitle('The chapel remembers you.',6);}else story.start();
 }
-function pause(){if(mode!=='playing')return;setMode('paused');if(document.pointerLockElement)document.exitPointerLock();sound.pause();}
+function pause(){if(mode!=='playing')return;showQuality();setMode('paused');if(document.pointerLockElement)document.exitPointerLock();sound.pause();}
 function resume(){if(mode!=='paused')return;setMode('playing');grace=Math.max(grace,1);sound.start();void lock();}
-function title(){setMode('menu');if(document.pointerLockElement)document.exitPointerLock();sound.pause();reset();}
+function title(){story?.stopVoice();setMode('menu');if(document.pointerLockElement)document.exitPointerLock();sound.pause();reset();}
 function finish(won:boolean){
-  if(mode!=='playing'&&mode!=='caught')return;setMode(won?'won':'dead');if(document.pointerLockElement)document.exitPointerLock();
+  if(mode!=='playing'&&mode!=='caught')return;story?.stopVoice();setMode(won?'won':'dead');if(document.pointerLockElement)document.exitPointerLock();
   const note=won?null:deathNote??DEATHS[deaths++%DEATHS.length];deathNote=null;
   $('ending-label').textContent=won?'YOU SURVIVED THE VIGIL':'THE VIGIL IS OVER';$('ending-title').textContent=won?'You kept watching.':note!.title;
   $('ending-copy').innerHTML=won?'The gate gives way. Cold air fills your lungs.<br>Behind you, the stone is perfectly still.':note!.copy;
@@ -276,10 +285,18 @@ function caught(angel:Angel){
   // Proximity can be fatal while the angel is watched, but visible stone must
   // remain still even as the death sequence begins.
   if(!angel.observed){angel.setPose(3);angel.group.rotation.y=Math.atan2(player.x-angel.group.position.x,player.z-angel.group.position.z);if(world)world.moon.shadow.needsUpdate=true;}
-  camera.lookAt(angel.group.position.x,2.36,angel.group.position.z);caughtTime=1.15;setMode('caught');sound.death();$('damage').style.opacity='.55';
+  story?.stopVoice();camera.lookAt(angel.group.position.x,2.36,angel.group.position.z);caughtTime=1.15;setMode('caught');sound.death();$('damage').style.opacity='.55';
 }
-function blink(){if(mode!=='playing'||blinkTime>0||blinkCooldown>0)return;blinkTime=.29;blinkCooldown=.9;eye=1;blinkCount++;$('blink').classList.add('closed');sound.blink();}
-function toggleQuality(){quality=!quality;camera.userData.reflectionEnabled=quality;resScale=1;renderer.setPixelRatio(pixelRatio());composer.setPixelRatio(renderer.getPixelRatio());if(world)world.reflection.visible=quality;bloom.enabled=quality;$('quality-menu').textContent=$('quality-pause').textContent=`QUALITY: ${quality?'HIGH':'PERFORMANCE'}`;resize();}
+/** Both lids cover the whole rendered view (the closing transition has finished). */
+function lidsShut(){const [top,bottom]=Array.from($('blink').children).map(lid=>lid.getBoundingClientRect());return top.top<=0&&top.bottom>=innerHeight/2&&bottom.top<=innerHeight/2&&bottom.bottom>=innerHeight;}
+/** Open the eyes after remembering; a short rest before it can be done again. */
+function stopRecall(){if(!recalling)return;recalling=false;recallRest=RECALL_REST;eye=1;if(blinkTime<=0&&!flinching)$('blink').classList.remove('closed');}
+function blink(){if(mode!=='playing'||recalling||blinkTime>0||blinkCooldown>0)return;blinkTime=.29;blinkCooldown=.9;eye=1;blinkCount++;$('blink').classList.add('closed');sound.blink();}
+/** The quality buttons' text; in AUTO, how much of full resolution is drawn right now. */
+function showQuality(){$('quality-menu').textContent=$('quality-pause').textContent=`QUALITY: ${qualityMode.toUpperCase()}${qualityMode==='auto'&&resScale<1?` · ${Math.round(resScale*100)}%`:''}`;}
+function setQuality(next:QualityMode){qualityMode=next;quality=next!=='performance';try{localStorage.setItem('blinkless:quality',next);}catch{/* private mode */}
+  camera.userData.reflectionEnabled=quality;resScale=1;frameEma=16.7;resCooldown=3;slowAtFloor=0;renderer.setPixelRatio(pixelRatio());composer.setPixelRatio(renderer.getPixelRatio());if(world)world.reflection.visible=quality;bloom.enabled=quality;showQuality();resize();}
+function toggleQuality(){setQuality(qualityMode==='auto'?'high':qualityMode==='high'?'performance':'auto');}
 /** V: fill the screen, or go back to the window. The browser's own Escape also leaves fullscreen. */
 function toggleFullscreen(){
   if(document.fullscreenElement){void document.exitFullscreen();return;}
@@ -323,8 +340,10 @@ window.addEventListener('keydown',e=>{
   if(mode!=='playing')return;if(e.code==='Space')blink();
   if(e.code==='KeyF'){if(story?.carrying)subtitle('Your hands are full. The lantern will have to do.',3);else{lightOn=!lightOn;sound.flashlight(lightOn&&!torchDrawn);if(lightOn)torchDrawn=true;}}
   if(e.code==='KeyH')document.body.classList.toggle('clean');
+  if(e.code==='Tab'){e.preventDefault();showObjective(5);}
+  if(e.code==='KeyQ'&&!e.repeat&&!recalling&&recallRest<=0&&blinkTime<=0){recalling=true;recallTime=0;$('blink').classList.add('closed');sound.blink();}
 });
-window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='KeyQ')stopRecall();});
 window.addEventListener('mousemove',e=>{
   menuMouse={x:e.clientX/innerWidth-.5,y:e.clientY/innerHeight-.5};
   if(mode!=='playing'||document.pointerLockElement!==canvas||story?.beat==='reading'||story?.bookOpen||story?.page)return;
@@ -352,7 +371,7 @@ function interaction(dt:number){
     (station.id==='light'&&beat!=='hidden')||(station.id==='lamp'&&!story?.oil)||(station.id==='windlass'&&beat!=='carry');
   $('interaction').classList.toggle('locked',locked);$('reticle').classList.toggle('interactive',!locked);
   const label=$('interaction').querySelector('span')!;
-  label.textContent=station.id==='book'&&!powered?'TOO DARK TO READ':station.id==='power'&&powered?'POWER RESTORED':station.id==='key'&&!powered?'THE ARCHIVE LOCK NEEDS POWER':station.id==='gate'&&!hasKey?'LOCKED · FIND THE GATE KEY':
+  label.textContent=station.id==='book'&&!powered?'TOO DARK TO READ':station.id==='power'&&powered?'POWER RESTORED':station.id==='key'&&!powered?'THE ARCHIVE LOCK NEEDS POWER':station.id==='gate'&&!hasKey?'LOCKED · FIND THE GATE KEY':station.id==='gate'&&story&&story.beat!=='dawn'&&story.beat!=='choice'?'HOLD TO LEAVE WITHOUT HIM':
     station.id==='light'&&beat!=='hidden'?'A CANDLE, STILL BURNING':
     station.id==='windlass'?(beat==='carry'?station.label:beat==='lowered'?'THE LAMP IS DOWN':AFTER_LIGHT.includes(beat!)?'THE LAMP IS BURNING':hasLampKey?'THE WINDLASS · BRING THE HIDDEN LIGHT':'THE LAMP’S WINDLASS · LOCKED'):
     station.id==='lamp'&&!story?.oil?'THE LAMP IS DRY · FETCH THE OIL':
@@ -363,7 +382,7 @@ function interaction(dt:number){
   if(!keys.has('KeyE')&&!tapped){hold=0;$('interact-progress').style.width='0';return;}
   if(station.id==='note'&&story&&!(story.beat==='arrival'||story.beat==='approach'))return;
   if(locked)return;
-  const seconds=station.id==='power'?1.4:station.id==='gate'?2.4:station.id==='oil'?.35:station.id==='light'?1.2:station.id==='lamp'?2.2:station.id==='rail'?1:station.id==='sign'?1.6:station.id==='bell'?(story?.letterRead&&story.canRing?2.4:.25):station.id==='letter'?.6:.25;
+  const seconds=station.id==='power'?1.4:station.id==='gate'?(story&&story.beat!=='dawn'&&story.beat!=='choice'?5:2.4):station.id==='oil'?.35:station.id==='light'?1.2:station.id==='lamp'?2.2:station.id==='rail'?1:station.id==='sign'?1.6:station.id==='bell'?(story?.letterRead&&story.canRing?2.4:.25):station.id==='letter'?.6:.25;
   // Released already: a tap is enough for quick actions; held ones (power, gate, bell) need the hold.
   if(!keys.has('KeyE')){if(seconds>TAP_SECONDS){hold=0;$('interact-progress').style.width='0';return;}hold=seconds;}
   else hold+=dt;
@@ -379,7 +398,7 @@ function interaction(dt:number){
   }else if(station.id==='sign'){
     if(story?.sign())endWatchKept();
   }else if(station.id==='power'){
-    powered=true;checkpoint.powered=true;stage=1;angels[0].active=true;grace=3;if(story)story.onPower();else sound.switch();subtitle('The service lights are on. The archive lock released.',6);$('objective').textContent=objectives[stage];
+    powered=true;checkpoint.powered=true;stage=1;angels[0].active=true;grace=3;if(story)story.onPower();else sound.switch();subtitle('The service lights are on. The archive lock released.',6);if(!story)$('objective').textContent=objectives[stage];
   }else if(station.id==='key'){
     hasKey=true;hasLampKey=true;checkpoint.hasKey=true;stage=2;station.object.visible=false;angels[1].active=true;grace=2;
     if(story)story.onKeys();else{sound.switch();subtitle('A second set of footsteps. You are not alone on the way back.',7);$('objective').textContent=objectives[stage];}
@@ -470,10 +489,17 @@ function update(dt:number){
     eyesClosed=top.top<=0&&top.bottom>=innerHeight/2&&bottom.top<=innerHeight/2&&bottom.bottom>=innerHeight;
   }
   if(story?.reading)eyesClosed=true;
+  // Remembering the way keeps the lids shut: once they cover the view, nothing is watched.
+  if(recalling){recallTime+=dt;if(mode!=='playing')stopRecall();else if(recallTime>RECALL_MAX){stopRecall();subtitle('I can’t keep them shut any longer.',3);}else if(lidsShut())eyesClosed=true;}
+  recallRest=Math.max(0,recallRest-dt);
   // The Strepitus makes Ellis flinch: the lids close, and everything moves.
   if(story?.flinch){eyesClosed=true;$('blink').classList.add('closed');flinching=true;}
   else if(flinching){flinching=false;if(blinkTime<=0)$('blink').classList.remove('closed');}
   sound.listener(player.x,player.z,forward.x,forward.z);
+  // Light guidance: a faint glow at the next goal (src/guide.ts).
+  if(guide&&world){const id=story&&mode==='playing'?guideStation(story.beat,hasKey,story.oil):null;guide.update(dt,id?world.stations.find(s=>s.id===id)?.position??null:null,camera.position);}
+  // Finding the way: candle compass, the way remembered, Grandad's footprints (src/wayfinding.ts).
+  if(way&&world){const id=story&&mode==='playing'?wayStation(story.beat,hasKey,story.oil):null;way.update(dt,camera,id?world.stations.find(s=>s.id===id)?.position??null:null,recalling&&eyesClosed,story?.objectiveText??'');}
   // A lightning flash lights the whole chapel for an instant.
   const lighting:ObservationLighting={ambient:!world?.isPitchBlack||powered||(world?.flash??0)>.3,lights:[]};
   if(!lighting.ambient){
@@ -489,6 +515,10 @@ function update(dt:number){
     if(lightOn||torch.spill.intensity>0)lights.push({position:torch.spill.getWorldPosition(new THREE.Vector3()),range:torch.spill.distance});
     // The Sepulchre light is a small warm circle all round the player.
     if(story?.carrying&&world)lights.push({position:world.sepulchre.light.getWorldPosition(new THREE.Vector3()),range:LANTERN_SIGHT});
+    // The guide glow can silhouette a statue: while it shows, it counts as a light.
+    if(guide?.sight)lights.push(guide.sight);
+    // Glowing footprints count as small lights too.
+    if(way)lights.push(...way.sights);
     lighting.lights=lights;
   }
   for(let i=0;i<angels.length;i++){
@@ -515,7 +545,7 @@ function update(dt:number){
         const timing=horror.timing;if(!story?.inChapterOne)sound.warning();grace=Math.max(grace,timing.darkAt-timing.warningAt+timing.flashlightGrace);
         if(powered){
           powered=false;checkpoint.powered=false;stage=hasKey?2:0;
-          $('objective').textContent=objectives[stage];subtitle('The power just died.',4);
+          if(!story)$('objective').textContent=objectives[stage];subtitle('The power just died.',4);
         }
       }
       if(event==='dark'){if(story?.inChapterOne)story.onDark(lightOn);else if(!lightOn)subtitle('My flashlight.',3);}
@@ -540,6 +570,7 @@ function update(dt:number){
   poseHands(dt);
   $('location').textContent=placeName(player.x,player.z);
   sound.score?.crypt(player.y<.5);
+  if(objectiveTimer>0){objectiveTimer-=dt;if(objectiveTimer<=0)$('objective').style.opacity='.35';}
   if(subtitleTimer>0){subtitleTimer-=dt;if(subtitleTimer<=0)$('subtitle').style.opacity='0';}
 }
 function frame(now:number){
@@ -614,7 +645,8 @@ async function init(){
     performance.mark('load:start');world=await makeWorld(scene,label=>{$('begin-label').textContent=label.toUpperCase();});vigil=makeVigil(world);$('loading-bar').style.width='65%';
     performance.mark('load:world');$('begin-label').textContent='AWAKENING THE ANGELS';angels=await loadAngels(scene);cherubs=await loadCherubs(scene);hands=await loadHands(camera);$('loading-bar').style.width='100%';
     applyTuning(scene,await tuning);
-    story=new Story(world,sound,horror,angels,ui,player);story.cherubs=cherubs;story.hand=camera;
+    story=new Story(world,sound,horror,angels,ui,player);guide=makeGuide(scene);way=makeWayfinding(scene);
+    {let saved:string|null=null;try{saved=localStorage.getItem('blinkless:quality');}catch{/* private mode */}if(saved==='auto'||saved==='high'||saved==='performance')setQuality(saved);}story.cherubs=cherubs;story.hand=camera;
     // The Strepitus trips the supply (the line comes once the flinch is over) and holds every statue a moment.
     story.host={tripPower(){if(!powered)return;powered=false;window.setTimeout(()=>subtitle('The power just died.',4),1300);},grace(seconds){grace=Math.max(grace,seconds);},
       beginVigil(){kneelAtRail();vigil?.start(KNEEL_EYE);checkpoint.chapter4=Math.max(checkpoint.chapter4,3);},endVigil(){vigil?.stop();}};

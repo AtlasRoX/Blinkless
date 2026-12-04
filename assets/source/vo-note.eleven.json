@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/text-to-speech/pqHfZKP75CvOlQylNhV4",
+  "text": "[old Englishman, tired, quiet, unhurried] Ellis.\nThey don’t move while they’re watched, so watch them. Watching’s no good in the dark. Keep a light on them.\nNever let one get within reach. Watching won’t save you then.\nPower is in the sacristy. The key is in the archive.\nDon’t leave me in the dark.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+  }
+}
