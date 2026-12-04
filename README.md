@@ -1,18 +1,48 @@
+<div align="center">
+
 ![Blinkless](docs/media/banner.jpg)
 
 # Blinkless
 
 **The statues only move when you stop looking.**
 
-A first-person horror game that plays in the browser. Ellis Hale comes to Saint Orison's Chapel on the night of 17 April 2026, looking for a grandfather they have not seen in years. Ambrose Hale is kneeling dead at the communion rail under a red lamp. The lamp is going out, and the stone figures that watched over him will not stay still once it does.
+A first-person horror game that plays in the browser.
 
-The night runs through the old hours of prayer, from Compline to Lauds, in five chapters. It has four endings, and what you do decides which one you reach.
+![Three.js](https://img.shields.io/badge/Three.js-0.185.1-black?logo=threedotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-61%20passing-2ea44f)
+![Made with Kiro](https://img.shields.io/badge/Made%20with-Kiro-8a5cf6)
+![Kiroween 2026](https://img.shields.io/badge/Kiroween-2026-f97316)
 
-Desktop keyboard and mouse required. Headphones recommended. Contains sudden darkness, threatening imagery and jump scares.
+</div>
+
+> Desktop keyboard and mouse required. Headphones recommended.
+> Contains sudden darkness, threatening imagery and jump scares.
+
+## Contents
+
+1. [About](#about)
+2. [How to play](#how-to-play)
+3. [The night](#the-night)
+4. [Quick start](#quick-start)
+5. [How it is built](#how-it-is-built)
+6. [Built with Kiro](#built-with-kiro)
+7. [Verify and deploy](#verify-and-deploy)
+8. [Project map](#project-map)
+9. [Assets and credits](#assets-and-credits)
+
+## About
+
+Ellis Hale comes to Saint Orison's Chapel on the night of 17 April 2026, looking for a grandfather they have not seen in years. Ambrose Hale is kneeling dead at the communion rail under a red lamp. The lamp is going out, and the stone figures that watched over him will not stay still once it does.
+
+The night runs through the old hours of prayer, from Compline to Lauds, in five chapters. It has four endings, and what you do decides which one you reach. A short narrated prologue plays first, every time the page loads.
 
 ![Carrying the Sepulchre light through the nave.](docs/media/lantern.jpg)
 
-## The rules
+## How to play
+
+### The rules
 
 - **Watched, they freeze.** A statue cannot move while any part of it can be seen: a wing beside a column, or its reflection in the damp floor.
 - **Blinking is looking away.** Your eyes must close now and then, and blinking gives them a moment.
@@ -22,6 +52,24 @@ Desktop keyboard and mouse required. Headphones recommended. Contains sudden dar
 Stone scrapes are positional, your breathing strains, and a heartbeat starts once you have seen a statue change.
 
 ![The chapel relit, its statues stopped where they stand.](docs/media/relit.jpg)
+
+### Controls
+
+| Control | Action |
+| --- | --- |
+| WASD / arrow keys | Walk |
+| Mouse | Look |
+| Shift | Run |
+| E | Interact; hold where indicated |
+| Space | Blink |
+| F | Draw or toggle the flashlight |
+| Escape | Pause and release the mouse |
+| H | Hide the interface |
+| V | Fullscreen |
+
+During the prologue, **Space** moves to the next card and **Escape** skips it.
+
+The pause menu has sensitivity, automatic blinking, sound, and High or Performance rendering. Performance mode lowers the resolution and turns off the floor reflection and bloom.
 
 ## The night
 
@@ -37,79 +85,96 @@ Stone scrapes are positional, your breathing strains, and a heartbeat starts onc
 
 ### The rest of the chapel
 
-The chapel has more than its main path:
-
 - **Watch-house:** where the watchmen slept.
 - **Crypt:** down a stair from the sanctuary, it holds Orison's anchorhold. Its squint, a narrow slit in the wall, looks onto the chamber that was opened in 1887.
 - **Tower:** a stair climbs to the ringing gallery, which holds the passing bell and looks down the whole nave.
 - **Churchyard:** beyond the gate.
 
-Some of what you find there leads to an ending you will not reach by the main path.
+Some of what you find there leads to an ending you will not reach by the main path. The full story design is in [STORY.md](STORY.md).
 
 ![From the tower: the village below the hill.](docs/media/village.jpg)
 
-## Play locally
+## Quick start
 
-Use Node.js 22 or later.
+Requires Node.js 22 or later.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:4187](http://127.0.0.1:4187/). All assets and fonts are bundled. No API key is needed to install, build or play.
+Open [127.0.0.1:4187](http://127.0.0.1:4187/). All assets and fonts are bundled. No API key is needed to install, build or play.
 
-| Control | Action |
+| Script | Purpose |
 | --- | --- |
-| WASD / arrow keys | Walk |
-| Mouse | Look |
-| Shift | Run |
-| E | Interact; hold where indicated |
-| Space | Blink |
-| F | Draw or toggle the flashlight |
-| Escape | Pause and release the mouse |
-| H | Hide the interface |
-
-The pause menu has sensitivity, automatic blinking, sound, and High or Performance rendering. Performance mode lowers the resolution and turns off the floor reflection and bloom.
+| `npm run dev` | Dev server on port 4187 |
+| `npm run build` | Type-check, then production build into `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm test` | Run all regression tests |
+| `npm run check:release` | Credential scan, asset manifest and bundle checks |
 
 ![At first light, the gate.](docs/media/all-eyes.jpg)
 
 ## How it is built
 
-The game is client-side TypeScript on **Three.js 0.185.1** and **Vite 7**. It has no game server and makes no live generation or AI requests while you play.
+The game is client-side TypeScript on **Three.js 0.185.1** and **Vite 7**. `three` is the only production dependency. There is no game server and no live generation or AI request while you play.
 
-- **World:** stone architecture built in code, merged by material, with optimized GLB scans and props for the sculptural detail. The floors carry you down into the crypt and up into the tower (`src/levels.ts`, `src/annex.ts`).
-- **Observation:** a statue's bounds cover its current pose and facing. Every proposed step is checked against the camera frustum, opaque cover, floor reflections and the lights that can reveal it. If any part might be visible, the statue stays still.
-- **Movement:** grid navigation around walls and furniture, with swept checks so statues never pass through each other or step into view.
-- **Story:** a chapter-by-chapter director (`src/story.ts`) and the final vigil (`src/vigil.ts`). The full design is in [STORY.md](STORY.md).
-- **Hands:** first-person arms posed live with two-bone IK; they hold the flashlight, carry the lantern, crank the windlass and pull the bell rope (`src/hands.ts`).
-- **Look:** candle flames, the Tenebrae wave and its reverse, a shadow-casting flashlight, stained glass, dawn through the rose window, weathering shaders, bloom, ACES tone mapping, grain and vignette.
-- **Performance:**
-  - At most 6 point lights and 2 unshadowed spotlights are drawn at once, chosen each frame by how much they light the view (`src/lightpool.ts`); the light count never changes, so no shader ever recompiles.
-  - Shaders compile in the background for the buffer the frame is really drawn into, then warm up one material at a time, so loading never freezes the page.
-  - Heavy scans (angels, the Veiled, Ambrose, cherubs, pews) draw simplified triangles at a distance, made by meshoptimizer from the same vertices (`src/lod.ts`).
-  - The floor reflection draws only statues, flames and glowing glass, every other frame.
-  - Tone mapping, FXAA and the film finish are a single full-screen pass; there is no MSAA, and bloom runs at half resolution.
-  - The resolution follows the GPU's frame time toward 60 fps, falling back to Performance rendering on weak GPUs.
-- **Sound:** Web Audio with HRTF positioning, occlusion and reverb, plus a recorded score and effects; the score falls back to synthesis when a recording is missing.
+### Systems
 
-## Assets and credits
-Blinkless is made by **Team ChronoStrider** and designed by **AtlasRoX**. It is an unofficial fan work inspired by the Weeping Angels of *Doctor Who*, created by Steven Moffat and first seen in "Blink" (BBC One, 2007). It is not affiliated with or endorsed by the BBC.
+| System | What it does | Source |
+| --- | --- | --- |
+| World | Stone architecture built in code and merged by material, with optimized GLB scans and props for sculptural detail | `src/world.ts`, `src/levels.ts`, `src/annex.ts` |
+| Observation | Decides whether a statue is seen: camera frustum, opaque cover, floor reflections and the lights that reveal it | `src/visibility.ts`, `src/illumination.ts` |
+| Statues | Pathfinding on a grid, pose changes, swept movement, capture check | `src/angels.ts`, `src/navigation.ts`, `src/cherubs.ts` |
+| Pacing | Blackout sequence, fear, awakening of the second statue | `src/horror.ts` |
+| Story | Chapter director and the final vigil | `src/story.ts`, `src/vigil.ts` |
+| Prologue | Narrated opening: voice-over, CRT TV card, cinematic blinks, dust, tone shifts | `src/prologue.ts`, `src/prologue-visuals.ts` |
+| Hands | First-person arms posed live with two-bone IK | `src/hands.ts` |
+| Look | Candle flames, flashlight shadows, stained glass, weathering shaders, bloom, grain, vignette | `src/cinematic.ts`, `src/flashlight.ts` |
+| Sound | Web Audio with HRTF positioning, occlusion and reverb, a recorded score, and a synthesized fallback | `src/audio.ts`, `src/score.ts` |
 
+### The observation rule
 
-Sculpture scans and the first-person arms are CC BY 4.0 Sketchfab models. Furniture and props come from Poly Haven (CC0). Music, effects and Ashcombe's voice were made with ElevenLabs. The fonts are under the SIL Open Font License. Every third-party asset, with its licence and changes, is listed in [ASSET_CREDITS.md](ASSET_CREDITS.md) and credited in the game.
+A statue's bounds cover every pose at every facing. Every proposed step is checked against what the player can see. These invariants are enforced by tests:
 
-Two licence notes:
-- **ElevenLabs:** audio from the free plan is for non-commercial use only. A commercial release needs a paid plan or replacement audio.
-- **Ambrose's figure:** it falls under a licence that excludes the EU, the UK and South Korea.
+1. **Conservative wins every ambiguity.** Any doubt means the statue counts as watched and stays still.
+2. **One solid must hide it completely.** Two blockers that each cover half do not.
+3. **Lighting fails closed.** Missing light data means the statue is observable.
+4. **Floor reflections count.**
+5. **Bounds cover all morph poses at all yaw angles.**
 
-Runtime files live in `public/assets/`, and their sources and receipts in `assets/source/`. [ASSET_MANIFEST.json](ASSET_MANIFEST.json) records sizes and checksums. The fetch and preparation scripts in `scripts/` rebuild the scans, props and audio:
-- `fetch-sketchfab.mjs` and `fit-scan.mjs`;
-- `fetch-polyhaven.mjs` and `prep-props.mjs`;
-- `elevenlabs-audio.mjs`;
-- `optimize-models.mjs`.
+### Performance
 
-Credentials go in a local `.env`, never in the repository.
+- At most 6 point lights and 2 unshadowed spotlights are drawn at once, chosen each frame by how much they light the view (`src/lightpool.ts`). The light count never changes, so no shader recompiles.
+- Shaders compile in the background, then warm up one material at a time, so loading never freezes the page.
+- Heavy scans draw simplified triangles at a distance, made by meshoptimizer from the same vertices (`src/lod.ts`).
+- The floor reflection draws only statues, flames and glowing glass, every other frame.
+- Tone mapping, FXAA and the film finish are one full-screen pass. There is no MSAA, and bloom runs at half resolution.
+- Resolution follows the GPU's frame time toward 60 fps, and falls back to Performance rendering on weak GPUs.
+
+## Built with Kiro
+
+Blinkless is a Kiroween 2026 entry. The `.kiro/` folder is committed and holds the planning and guard rails used during the project:
+
+| Folder | Contents |
+| --- | --- |
+| `.kiro/specs/` | 7 specs, each with `requirements.md`, `design.md` and `tasks.md` (visibility, encounter arc, second angel, levels and vigil, annex and cherubs, prologue and story, adaptive audio) |
+| `.kiro/steering/` | 8 rule files: project overview, coding standards, visibility rules, rendering, audio, levels and story, asset pipeline, testing and release |
+| `.kiro/hooks/` | 5 hooks: run tests on source save, guard the visibility invariants, regenerate the asset manifest, release check after build, session orientation |
+| `.kiro/settings/mcp.json` | MCP servers: Kiln workspace, Playwright, fetch, sequential thinking |
+
+Each spec names the code it covers and the tests that enforce it. [KIRO.md](KIRO.md) maps every spec to its source files.
+
+Kiro was used for specs, steering, hooks, the title menu, prologue and credits work, and verification. The core game code was written earlier with Claude Code in the same editor. The prologue voice-over and visuals in this repository were built in later sessions.
+
+### Evidence
+
+The screenshots below were taken during development. The bonus credit code `kiroween-20-26` appears on the billing page; all 4 000 credits were spent on the project.
+
+<!-- Drop kiro-ide.png and kiro-credits.png into docs/media/ to make these appear -->
+| Kiro IDE during a session | Kiroween bonus credits |
+|:---:|:---:|
+| ![Kiro IDE — specs tree and MCP config open, agent running](docs/media/kiro-ide.png) | ![Kiro billing — kiroween-20-26, 4000/4000 used](docs/media/kiro-credits.png) |
 
 ## Verify and deploy
 
@@ -120,18 +185,46 @@ npm run check:release
 npm run preview -- --port 4188
 ```
 
-The tests cover visibility, reflections, darkness, the flashlight, swept movement, statue separation, navigation, floor heights and doorways, and the fairness of the final vigil. The release check scans the repository and the build output for credentials, verifies the asset manifest, and rejects development controls in the production bundle.
-
-The game deploys as a static site. On Vercel, the Vite integration runs `npm run build` and serves `dist/` (see [vercel.json](vercel.json)). No environment variables are needed. Set `SITE_URL` for a custom domain; the canonical and social-preview links are filled in at build time.
+- **Tests** use the Node.js built-in runner and run headless, with no browser or WebGL. They cover visibility, reflections, darkness, the flashlight, swept movement, statue separation, navigation, floor heights and doorways, and the fairness of the final vigil.
+- **Release check** scans the repository and the build output for credentials, verifies the asset manifest, and rejects development controls in the production bundle.
+- **Deploy** is a static site. On Vercel, the Vite integration runs `npm run build` and serves `dist/` (see [vercel.json](vercel.json)). No environment variables are needed. Set `SITE_URL` for a custom domain; canonical and social-preview links are filled in at build time.
 
 ## Project map
 
 ```text
-src/              Gameplay, world, story, audio, hands and UI
+src/              Gameplay, world, story, prologue, audio, hands and UI
 public/assets/    Optimized models, textures and recordings
 public/fonts/     Bundled fonts and their licences
 assets/source/    Source models, scans, props and generation receipts
 scripts/          Asset fetching, preparation, optimization and verification
 tests/            Gameplay and level regression tests
+inspector/        Dev-only asset inspector (not shipped)
 docs/media/       README images
+.kiro/            Specs, steering rules, hooks and MCP config
 ```
+
+## Assets and credits
+
+Blinkless is made by **Team ChronoStrider** and designed by **GhostCache_**.
+
+It is an unofficial fan work inspired by the Weeping Angels of *Doctor Who*, created by Steven Moffat and first seen in "Blink" (BBC One, 2007). It is not affiliated with or endorsed by the BBC.
+
+- **Models:** sculpture scans and the first-person arms are CC BY 4.0 Sketchfab models. Furniture and props come from Poly Haven (CC0).
+- **Audio:** music, effects, Ashcombe's voice and the prologue narration were made with ElevenLabs.
+- **Fonts:** SIL Open Font License.
+
+Every third-party asset, with its licence and changes, is listed in [ASSET_CREDITS.md](ASSET_CREDITS.md) and credited in the game.
+
+**Licence notes**
+
+- **ElevenLabs:** audio from the free plan is for non-commercial use only. A commercial release needs a paid plan or replacement audio.
+- **Ambrose's figure:** it falls under a licence that excludes the EU, the UK and South Korea.
+
+**Asset pipeline.** Runtime files live in `public/assets/`; their sources and receipts are in `assets/source/`. [ASSET_MANIFEST.json](ASSET_MANIFEST.json) records sizes and checksums and is regenerated with `node scripts/asset-manifest.mjs`. The scripts in `scripts/` rebuild the scans, props and audio:
+
+- `fetch-sketchfab.mjs`, `fit-scan.mjs`
+- `fetch-polyhaven.mjs`, `prep-props.mjs`
+- `elevenlabs-audio.mjs`, `prologue-voice.mjs`
+- `optimize-models.mjs`
+
+Credentials go in a local `.env`, never in the repository.
