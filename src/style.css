@@ -462,3 +462,5 @@ a.kiro-mark:hover,a.kiro-mark:focus-visible{color:#f3eddf}
 .modal-hint{font-size:9px;letter-spacing:.3em;color:var(--candle);opacity:.45;text-align:center;margin:0 0 10px}
 .modal-hint kbd{font-family:inherit;background:#ffffff14;border:1px solid #ffffff20;border-radius:3px;padding:0 5px;font-size:8px}
 .prologue-hint-v{font-size:9px;letter-spacing:.3em;color:var(--candle);opacity:.5;white-space:nowrap}.prologue-hint-v kbd{font-family:inherit;background:#ffffff14;border:1px solid #ffffff20;border-radius:3px;padding:0 5px;font-size:8px}
+
+.final-rule{display:none!important}
