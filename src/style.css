@@ -455,3 +455,9 @@ a.kiro-mark:hover,a.kiro-mark:focus-visible{color:#f3eddf}
 .prologue-crt{position:absolute;pointer-events:none}
 .prologue-static{pointer-events:none}
 .gate-eye{display:none!important}
+
+/* ── Shortcut hints ─────────────────────────────────────────────────────────── */
+.footer-shortcut-hint{font-size:9px;letter-spacing:.3em;color:var(--candle);opacity:.45;white-space:nowrap}
+.footer-shortcut-hint kbd{font-family:inherit;background:#ffffff14;border:1px solid #ffffff20;border-radius:3px;padding:0 5px;font-size:8px}
+.modal-hint{font-size:9px;letter-spacing:.3em;color:var(--candle);opacity:.45;text-align:center;margin:0 0 10px}
+.modal-hint kbd{font-family:inherit;background:#ffffff14;border:1px solid #ffffff20;border-radius:3px;padding:0 5px;font-size:8px}
