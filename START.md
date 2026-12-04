@@ -5,9 +5,9 @@ cd X:\hiii
 claude
 ```
 
-This directory is configured for claude. Accept the project/MCP trust prompts. Ask the agent to read AGENTS.md and create an asset. Kiln needs no separate model key.
+This directory is configured for Claude (Kiro IDE). Accept the project/MCP trust prompts. Ask the agent to read AGENTS.md and create an asset. Kiln needs no separate model key.
 
-Core author/refine/QA skills are installed and registered for this harness. Optional compose/batch skills are selected at setup with --skills compose,batch.
+Core author/refine/QA skills are installed and registered for this harness. Optional compose/batch skills are selected at setup with --skills compose, batch.
 
 These are shared CLI/MCP skills for your chosen harness. The optional built-in Strands agent adds its workflow internally; do not copy its prompt or native workflow into this workspace.
 
