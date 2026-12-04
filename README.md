@@ -248,3 +248,15 @@ Every third-party asset, with its licence and changes, is listed in [ASSET_CREDI
 - `optimize-models.mjs`
 
 Credentials go in a local `.env`, never in the repository.
+
+---
+
+<div align="center">
+
+**A game by [Team ChronoStrider](https://github.com/AtlasRoX/Blinkless) · Designed by [GhostCache_](https://github.com/AtlasRoX)**
+
+**Made with [Kiro](https://kiro.dev) · [Kiroween 2026](https://kiroween.devpost.com)**
+
+© 2026 · Unofficial fan work inspired by *Doctor Who* (BBC) · Not affiliated with or endorsed by the BBC
+
+</div>
