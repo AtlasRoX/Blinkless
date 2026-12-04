@@ -50,15 +50,15 @@ function inspectorApi(): Plugin {
 /**
  * Fills `%SITE_URL%` in index.html (canonical and social-preview links) at
  * build time. Uses SITE_URL when set (for a custom domain), otherwise the
- * production domain Vercel exposes during its build. Without either, the
- * links stay relative.
+ * production domain Vercel exposes during its build. Without either, it falls back
+ * to the live site, because social crawlers need absolute URLs.
  */
 function siteUrl(): Plugin {
   return {
     name: 'site-url',
     transformIndexHtml(html) {
       const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-      const url = (process.env.SITE_URL || (vercel ? `https://${vercel}` : '')).replace(/\/+$/, '');
+      const url = (process.env.SITE_URL || (vercel ? `https://${vercel}` : 'https://blinkless.vercel.app')).replace(/\/+$/, '');
       return html.replaceAll('%SITE_URL%', url);
     },
   };
