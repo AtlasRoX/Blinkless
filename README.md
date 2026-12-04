@@ -177,7 +177,7 @@ The screenshots below were taken during development.
 
 **Kiro IDE — active session**
 
-![Kiro IDE — specs tree and MCP config open, agent running](docs/media/kiro-ide.png)
+![Kiro IDE — specs tree and MCP config open, agent running](docs/media/screenshot.jpg)
 
 *`.kiro` specs tree, `mcp.json` open, agent working in the right panel*
 
@@ -186,7 +186,7 @@ The screenshots below were taken during development.
 
 **Kiroween bonus credits**
 
-![Kiro billing — kiroween-20-26, 4000/4000 used](docs/media/kiro-credits.png)
+![Kiro billing — kiroween-20-26, 4000/4000 used](docs/media/credit.jpg)
 
 *Code `kiroween-20-26` · 4 000 / 4 000 credits used over the project*
 
