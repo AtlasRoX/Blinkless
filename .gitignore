@@ -18,3 +18,5 @@ assets/source/sketchfab/raw/
 assets/source/sketchfab/*.glb
 assets/source/polyhaven/*/
 assets/source/polyhaven/*.glb
+
+.playwright-mcp/
